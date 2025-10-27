@@ -60,20 +60,59 @@ GitHub (free account) cannot store large files. If you try to commit and push a 
 
 ## Data source
 
-Blah blah blah^[where blah blah came from, an example of footnote]
+```{r}
+#| eval: FALSE
+
+#I can't get it read it in, but I will be using this small dataset and read it in
+library(tidyverse)
+
+m4_weapons <- read_csv("Downloads/m4_contracts_sample_iraq_war_period.csv")
+
+```
+
+https://data.techforpalestine.org/docs/datasets/ 
+
+https://imeu.org/resources/resources/fact-sheet-one-year-of-israels-genocide-in-gaza-by-the-numbers/174 
+
+https://www.hrw.org/news/2019/07/10/kashmir-un-reports-serious-abuses? 
+
+https://gazabythenumbers.org/ 
+
+https://jinsa.org/jinsa_report/us-israel-arms-transfer-infographic/ 
+
+https://www.workersinpalestine.org/who-arms-israel 
+
+https://internationalpolicy.org/wp-content/uploads/2025/08/CIP-SAM-Special-Report_-Arming-Israels-Atrocities-in-Gaza-1-1.pdf
+
+https://www.sipri.org/commentary/topical-backgrounder/2024/how-top-arms-exporters-have-responded-war-gaza 
+
+https://static1.squarespace.com/static/664aed65d320123f2b3ab647/t/681b13a2197d634a11d746c0/1746604963269/REPORT-ExposingUKArmsExportsToIsrael-05072025.pdf 
+
+https://goodshepherdcollective.org/data/gaza_deaths
+
+https://www.sipri.org/visualizations/2024/sipri-top-100-arms-producing-and-military-services-companies-world-2023 
+
+https://www.iraqbodycount.org/ 
+
+https://www.iraqicivilsociety.org/archives/5805 
+
+
+^[I understand this is a lot of data sources, but I plan on focusing on about 5-7 for this project. The others provide supporting evidence for my claims that I will make based off of the data from the 5-7 focused ones.]
 
 ## Why this data
 
-Blah blah blah^[another footnote]
+This data is incredibly personal, not only to my identity but to my passions as a mathematician, data scientist, and a person in STEM. As many know, industries involving STEM majors/fields have been led astray due to corruption, i.e. what we fund the most for future scientists, technologists, engineers, mathematicians, to study and pursue tends to be violent and unethical. I hope to change this in my life and career path, even if not by much, by highlighting weapons manufacturing. My data/project will focus on weapons manufacturing and how it is used against indigenous people, and even settlers, across the world. More specifically, it will display/highlight the hyper-funding of weapons in the 21st century (including a couple of decades before) and how it has progressed over time. ^[I will try to incorporate two, maybe three groups of people affected by weapons manufacturing/production.]
 
 ## Data quality & complexity check
 
-Blah blah blah
+A lot of the data I found for my final project has already been tidied as it is not a novel concept and something that some people, especially from my backgrounds, are passionate about as well. To increase the complexity, I will try to show an analysis of several groups impacted by weapons manufacturing, while showing how it's worsened throughout time to portray the exacerbation.
 
 ## Potential data issues
 
-Blah blah blah
+I wonder if I can really make a strong argument for the exacerbation over time. That is, I'm not sure how much of the portrayal I plan to make will rely on the viewer making some assumptions, and whether or not the statements I will make based on the data I collect will be convincing enough. Given that my identity will be called into this project, there might be moments where it'll hit too close to home. I am perfectly capable of handling any negative emotions should they arise, but I highly doubt they will as I've managed these kinds regarding my identity well for very long now. 
+
+Additionally, because I intend to incorporate so much data, it will be a challenge to synthesize and comprehend all of it, but that's a challenge I'm willing to take on.
 
 ## Misc
 
-Blah Blah
+N/A (for now)
