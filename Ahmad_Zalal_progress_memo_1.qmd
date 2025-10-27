@@ -60,16 +60,6 @@ GitHub (free account) cannot store large files. If you try to commit and push a 
 
 ## Data source
 
-```{r}
-#| eval: FALSE
-
-#I can't get it read it in, but I will be using this small dataset and read it in
-library(tidyverse)
-
-m4_weapons <- read_csv("Downloads/m4_contracts_sample_iraq_war_period.csv")
-
-```
-
 https://data.techforpalestine.org/docs/datasets/ 
 
 https://imeu.org/resources/resources/fact-sheet-one-year-of-israels-genocide-in-gaza-by-the-numbers/174 
@@ -103,7 +93,32 @@ https://www.iraqicivilsociety.org/archives/5805
 
 This data is incredibly personal, not only to my identity but to my passions as a mathematician, data scientist, and a person in STEM. As many know, industries involving STEM majors/fields have been led astray due to corruption, i.e. what we fund the most for future scientists, technologists, engineers, mathematicians, to study and pursue tends to be violent and unethical. I hope to change this in my life and career path, even if not by much, by highlighting weapons manufacturing. My data/project will focus on weapons manufacturing and how it is used against indigenous people, and even settlers, across the world. More specifically, it will display/highlight the hyper-funding of weapons in the 21st century (including a couple of decades before) and how it has progressed over time. ^[I will try to incorporate two, maybe three groups of people affected by weapons manufacturing/production.]
 
-## Data quality & complexity check
+## Data quality & complexity check 
+
+Below are some of the data tables I plan to use. I will spend this week honing in on the specific ones that would support my project the best, but for now, these are guaranteed to be important. The first table has 7 variables with 4 observations per variable. The second one has 26 variables and 750 observations per variable. The data, as one can see, is very tidy, which is why I plan on complexifying the analysis by incorporating more groups of people. The second one has many missing values, 6315 to be exact, so I'll find out how to work with that in my analysis and what it prevents me from claiming/analyzing.
+
+```{r} 
+#| echo: FALSE
+
+library(tidyverse)
+
+m4_weapons <- read_csv("data/m4_contracts_sample_iraq_war_period.csv") 
+
+m4_weapons |> 
+  knitr::kable()
+```
+
+```{r} 
+#| echo: FALSE
+
+library(tidyverse)
+
+daily_casualties_gaza_oct_7 <- read_csv("data/casualties_daily.csv") 
+
+daily_casualties_gaza_oct_7 |> 
+  slice_head(n = 10) |>
+  knitr::kable()
+```
 
 A lot of the data I found for my final project has already been tidied as it is not a novel concept and something that some people, especially from my backgrounds, are passionate about as well. To increase the complexity, I will try to show an analysis of several groups impacted by weapons manufacturing, while showing how it's worsened throughout time to portray the exacerbation.
 

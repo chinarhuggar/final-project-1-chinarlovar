@@ -20,41 +20,6 @@ ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 }
-
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-{ counter-reset: source-line 0; }
-pre.numberSource code > span
-{ position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-{ content: counter(source-line);
-position: relative; left: -1em; text-align: right; vertical-align: baseline;
-border: none; display: inline-block;
--webkit-touch-callout: none; -webkit-user-select: none;
--khtml-user-select: none; -moz-user-select: none;
--ms-user-select: none; user-select: none;
-padding: 0 4px; width: 4em;
-}
-pre.numberSource { margin-left: 3em; padding-left: 4px; }
-div.sourceCode
-{ }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -2278,12 +2243,6 @@ Github Repo Link
 </div>
 <section id="data-source" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="data-source">Data source</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#I can&#39;t get it read it in, but I will be using this small dataset and read it in</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>m4_weapons <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;Downloads/m4_contracts_sample_iraq_war_period.csv&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
 <p>https://data.techforpalestine.org/docs/datasets/</p>
 <p>https://imeu.org/resources/resources/fact-sheet-one-year-of-israels-genocide-in-gaza-by-the-numbers/174</p>
 <p>https://www.hrw.org/news/2019/07/10/kashmir-un-reports-serious-abuses?</p>
@@ -2305,6 +2264,417 @@ Github Repo Link
 <div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup> I will try to incorporate two, maybe three groups of people affected by weapons manufacturing/production.</p></div></div></section>
 <section id="data-quality-complexity-check" class="level2">
 <h2 class="anchored" data-anchor-id="data-quality-complexity-check">Data quality &amp; complexity check</h2>
+<p>Below are some of the data tables I plan to use. I will spend this week honing in on the specific ones that would support my project the best, but for now, these are guaranteed to be important. The first table has 7 variables with 4 observations per variable. The second one has 26 variables and 750 observations per variable. The data, as one can see, is very tidy, which is why I plan on complexifying the analysis by incorporating more groups of people. The second one has many missing values, 6315 to be exact, so I’ll find out how to work with that in my analysis and what it prevents me from claiming/analyzing.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 3%">
+<col style="width: 7%">
+<col style="width: 6%">
+<col style="width: 3%">
+<col style="width: 26%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">source</th>
+<th style="text-align: left;">award_date</th>
+<th style="text-align: left;">contractor</th>
+<th style="text-align: right;">quantity_reported</th>
+<th style="text-align: right;">amount_usd</th>
+<th style="text-align: left;">description</th>
+<th style="text-align: left;">source_url</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">AOAV spreadsheet (derived from DoD announcements)</td>
+<td style="text-align: left;">2005-08-04</td>
+<td style="text-align: left;">FN Manufacturing Inc.</td>
+<td style="text-align: right;">50881</td>
+<td style="text-align: right;">52509192</td>
+<td style="text-align: left;">Firm-fixed-price contract to procure 50,881 M4 Carbines.</td>
+<td style="text-align: left;">https://docs.google.com/spreadsheets/d/1MoEedhF_566xkasHXxT1T2YCxcDsgxU4SOhCiRluHRw/edit?usp=sharing</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">USAspending award CONT_AWD_0027_9700_W52H0907D0425_9700</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Colt Defense LLC</td>
+<td style="text-align: right;">3182</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: left;">DO 0027 issued to procure qty 3,182 M4 carbines (standard configuration).</td>
+<td style="text-align: left;">https://www.usaspending.gov/award/CONT_AWD_0027_9700_W52H0907D0425_9700</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">USAspending award CONT_AWD_0030_9700_W52H0907D0425_9700</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Colt Defense LLC</td>
+<td style="text-align: right;">1401</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: left;">DO 0030 issued to provide qty 1,401 M4A1 carbines, NSN 1005-01-382-0953.</td>
+<td style="text-align: left;">https://www.usaspending.gov/award/CONT_AWD_0030_9700_W52H0907D0425_9700</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">USAspending award CONT_AWD_0003_9700_W56HZV15D0038_9700</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">(FMS Delivery Order)</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: left;">Delivery order for FMS M4 and M4A1 carbines (award page lists FMS delivery).</td>
+<td style="text-align: left;">https://www.usaspending.gov/award/CONT_AWD_0003_9700_W56HZV15D0038_9700</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 2%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 4%">
+<col style="width: 1%">
+<col style="width: 2%">
+<col style="width: 2%">
+<col style="width: 3%">
+<col style="width: 5%">
+<col style="width: 4%">
+<col style="width: 2%">
+<col style="width: 2%">
+<col style="width: 3%">
+<col style="width: 5%">
+<col style="width: 3%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 2%">
+<col style="width: 5%">
+<col style="width: 5%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">report_date</th>
+<th style="text-align: left;">report_source</th>
+<th style="text-align: right;">report_period</th>
+<th style="text-align: right;">ext_massacres_cum</th>
+<th style="text-align: right;">killed</th>
+<th style="text-align: right;">killed_cum</th>
+<th style="text-align: right;">ext_killed</th>
+<th style="text-align: right;">ext_killed_cum</th>
+<th style="text-align: right;">ext_killed_children_cum</th>
+<th style="text-align: right;">ext_killed_women_cum</th>
+<th style="text-align: right;">injured_cum</th>
+<th style="text-align: right;">ext_injured</th>
+<th style="text-align: right;">ext_injured_cum</th>
+<th style="text-align: right;">ext_civdef_killed_cum</th>
+<th style="text-align: right;">med_killed_cum</th>
+<th style="text-align: right;">ext_med_killed_cum</th>
+<th style="text-align: right;">press_killed_cum</th>
+<th style="text-align: right;">ext_press_killed_cum</th>
+<th style="text-align: right;">killed_recovered</th>
+<th style="text-align: right;">killed_succumbed</th>
+<th style="text-align: right;">killed_truce_new</th>
+<th style="text-align: right;">killed_committee</th>
+<th style="text-align: right;">child_famine_cum</th>
+<th style="text-align: right;">famine_cum</th>
+<th style="text-align: right;">aid_seeker_killed_cum</th>
+<th style="text-align: right;">aid_seeker_injured_cum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2023-10-07</td>
+<td style="text-align: left;">mohtel</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">232</td>
+<td style="text-align: right;">232</td>
+<td style="text-align: right;">232</td>
+<td style="text-align: right;">232</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1610</td>
+<td style="text-align: right;">1610</td>
+<td style="text-align: right;">1610</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023-10-08</td>
+<td style="text-align: left;">mohtel</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">370</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">370</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">1788</td>
+<td style="text-align: right;">178</td>
+<td style="text-align: right;">1788</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023-10-09</td>
+<td style="text-align: left;">mohtel</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">2271</td>
+<td style="text-align: right;">483</td>
+<td style="text-align: right;">2271</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023-10-10</td>
+<td style="text-align: left;">mohtel</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">340</td>
+<td style="text-align: right;">900</td>
+<td style="text-align: right;">340</td>
+<td style="text-align: right;">900</td>
+<td style="text-align: right;">260</td>
+<td style="text-align: right;">230</td>
+<td style="text-align: right;">4000</td>
+<td style="text-align: right;">1729</td>
+<td style="text-align: right;">4000</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023-10-11</td>
+<td style="text-align: left;">gmotel</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">1100</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">1100</td>
+<td style="text-align: right;">398</td>
+<td style="text-align: right;">230</td>
+<td style="text-align: right;">5184</td>
+<td style="text-align: right;">1184</td>
+<td style="text-align: right;">5184</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023-10-12</td>
+<td style="text-align: left;">mohtel</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">317</td>
+<td style="text-align: right;">1417</td>
+<td style="text-align: right;">317</td>
+<td style="text-align: right;">1417</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">276</td>
+<td style="text-align: right;">5763</td>
+<td style="text-align: right;">579</td>
+<td style="text-align: right;">5763</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023-10-13</td>
+<td style="text-align: left;">missing</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">483</td>
+<td style="text-align: right;">1900</td>
+<td style="text-align: right;">483</td>
+<td style="text-align: right;">1900</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">392</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1475</td>
+<td style="text-align: right;">7238</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023-10-14</td>
+<td style="text-align: left;">gmotel</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">328</td>
+<td style="text-align: right;">2228</td>
+<td style="text-align: right;">328</td>
+<td style="text-align: right;">2228</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">8714</td>
+<td style="text-align: right;">1476</td>
+<td style="text-align: right;">8714</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023-10-15</td>
+<td style="text-align: left;">gmotel</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">442</td>
+<td style="text-align: right;">2670</td>
+<td style="text-align: right;">442</td>
+<td style="text-align: right;">2670</td>
+<td style="text-align: right;">700</td>
+<td style="text-align: right;">735</td>
+<td style="text-align: right;">9200</td>
+<td style="text-align: right;">486</td>
+<td style="text-align: right;">9200</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023-10-16</td>
+<td style="text-align: left;">gmotel</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">371</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">2808</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">2808</td>
+<td style="text-align: right;">853</td>
+<td style="text-align: right;">936</td>
+<td style="text-align: right;">10850</td>
+<td style="text-align: right;">1650</td>
+<td style="text-align: right;">10850</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <p>A lot of the data I found for my final project has already been tidied as it is not a novel concept and something that some people, especially from my backgrounds, are passionate about as well. To increase the complexity, I will try to show an analysis of several groups impacted by weapons manufacturing, while showing how it’s worsened throughout time to portray the exacerbation.</p>
 </section>
 <section id="potential-data-issues" class="level2">
