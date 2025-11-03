@@ -22,6 +22,14 @@ reference-location: margin
 citation-location: margin
 ---
 
+## Libraries
+```{r}
+#| echo: false 
+
+library(tidyverse) 
+```
+
+
 ::: {.callout-important collapse=true}
 ## Memo format
 
