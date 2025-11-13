@@ -27,8 +27,21 @@ citation-location: margin
 #| echo: false 
 
 library(tidyverse) 
+library(ggplot2)
+library(readxl)
 ```
 
+## Data
+```{r} 
+#| echo: FALSE 
+
+citywide_ela_all <- read_excel("data/citywide-ela-results-2018-2025-public.xlsx", sheet = 2)
+citywide_math_all <- read_excel("data/citywide-math-results-2018-2025-public.xlsx", sheet = 2)
+district_ela_all <- read_excel("data/district-math-results-2018-2025-public.xlsx", sheet = 2)
+district_math_all <- read_excel("data/district-math-results-2018-2025-public.xlsx", sheet = 2)
+school_ela_all <- read_excel("data/school-math-results-2018-2025-public.xlsx", sheet = 2)
+school_math_all <- read_excel("data/school-math-results-2018-2025-public.xlsx", sheet = 2)
+```
 
 ::: {.callout-important collapse=true}
 ## Memo format
@@ -68,73 +81,122 @@ GitHub (free account) cannot store large files. If you try to commit and push a 
 
 ## Data source
 
-https://data.techforpalestine.org/docs/datasets/ 
+For this project, I will be using datasets mostly from the NYC Department of Education's [Test Data website](https://infohub.nyced.org/reports/academics/test-results). These include both the ELA and Math State Test scores data from 2018 - 2025 with the exceptions of 2020 and 2021 due to the tests being canceled and optional, respectively. For reference, the students receive a grade from 1 to 4 (with decimals to offer more insight), where 1 is below standards, 2 is partial comprehension, 3 is proficient, and 4 is exceeding proficiency. Here are their corresponding scaled score ranges for the year of 2025 (which tends to be the same in previous years): 
 
-https://imeu.org/resources/resources/fact-sheet-one-year-of-israels-genocide-in-gaza-by-the-numbers/174 
+```{r}
+#| echo: FALSE 
 
-https://www.hrw.org/news/2019/07/10/kashmir-un-reports-serious-abuses? 
+scaled_score_range <- tribble(
+  ~Grade, ~Level_1, ~Level_2, ~Level_3, ~Level_4, 
+   "3", "384–431", "432–449", "450–473", "474–499",
+   "4", "384–430", "431–449", "450–470", "471–502",
+   "5", "372–431", "432–449", "450–473", "474–504",
+   "6", "373–430", "431–449", "450–469", "470–507",
+   "7", "369–432", "433–449", "450–471", "472–499",
+   "8", "366–429", "430–449", "450–471", "472–498",
+) 
 
-https://gazabythenumbers.org/ 
+scaled_score_range |> 
+  knitr::kable()
+```
 
-https://jinsa.org/jinsa_report/us-israel-arms-transfer-infographic/ 
-
-https://www.workersinpalestine.org/who-arms-israel 
-
-https://internationalpolicy.org/wp-content/uploads/2025/08/CIP-SAM-Special-Report_-Arming-Israels-Atrocities-in-Gaza-1-1.pdf
-
-https://www.sipri.org/commentary/topical-backgrounder/2024/how-top-arms-exporters-have-responded-war-gaza 
-
-https://static1.squarespace.com/static/664aed65d320123f2b3ab647/t/681b13a2197d634a11d746c0/1746604963269/REPORT-ExposingUKArmsExportsToIsrael-05072025.pdf 
-
-https://goodshepherdcollective.org/data/gaza_deaths
-
-https://www.sipri.org/visualizations/2024/sipri-top-100-arms-producing-and-military-services-companies-world-2023 
-
-https://www.iraqbodycount.org/ 
-
-https://www.iraqicivilsociety.org/archives/5805 
-
-
-^[I understand this is a lot of data sources, but I plan on focusing on about 5-7 for this project. The others provide supporting evidence for my claims that I will make based off of the data from the 5-7 focused ones.]
 
 ## Why this data
 
-This data is incredibly personal, not only to my identity but to my passions as a mathematician, data scientist, and a person in STEM. As many know, industries involving STEM majors/fields have been led astray due to corruption, i.e. what we fund the most for future scientists, technologists, engineers, mathematicians, to study and pursue tends to be violent and unethical. I hope to change this in my life and career path, even if not by much, by highlighting weapons manufacturing. My data/project will focus on weapons manufacturing and how it is used against indigenous people, and even settlers, across the world. More specifically, it will display/highlight the hyper-funding of weapons in the 21st century (including a couple of decades before) and how it has progressed over time. ^[I will try to incorporate two, maybe three groups of people affected by weapons manufacturing/production.]
+I chose this data because it combines two things that mean everything to me: My home, New York, and my eternal role, becoming a better student. In this project, I want to use this data to visualize the discrepancies in test scores throughout the NYC public school districts. NYC public school districts vary incredibly in wealth, even between ones that are only 2 miles apart, which consequently leads to a discrepancy/variety in educational resources across schools in the public school system. Since the data for the test performance are available by district and by year, I intend to first see how the score exactly varies across the districts to see how significant the variance of the performance is at the beginning of the data collection, and then explore by year to see if there has been an improvement throughout the years. Should there be an improvement, it may be attributed to community efforts such as free tutoring after school, increased emphasis of the tests in school curricula, and more.
 
 ## Data quality & complexity check 
 
-Below are some of the data tables I plan to use. I will spend this week honing in on the specific ones that would support my project the best, but for now, these are guaranteed to be important. The first table has 7 variables with 4 observations per variable. The second one has 26 variables and 750 observations per variable. The data, as one can see, is very tidy, which is why I plan on complexifying the analysis by incorporating more groups of people. The second one has many missing values, 6315 to be exact, so I'll find out how to work with that in my analysis and what it prevents me from claiming/analyzing.
 
 ```{r} 
 #| echo: FALSE
+#| label: tbl-1
+#| tbl-cap: "Each grade's performance on the ELA state test in their respective year, citywide (truncated)"
 
-library(tidyverse)
-
-m4_weapons <- read_csv("data/m4_contracts_sample_iraq_war_period.csv") 
-
-m4_weapons |> 
+citywide_ela_all |>  
+  slice_head(n = 4) |>
   knitr::kable()
+
 ```
+
 
 ```{r} 
 #| echo: FALSE
+#| label: tbl-2
+#| tbl-cap: "Each grade's performance on the Math state test in their respective yearm citywide (truncated)"
 
-library(tidyverse)
+citywide_math_all |>  
+  slice_head(n = 4) |>
+  knitr::kable()
 
-daily_casualties_gaza_oct_7 <- read_csv("data/casualties_daily.csv") 
 
-daily_casualties_gaza_oct_7 |> 
-  slice_head(n = 10) |>
+```
+
+```{r}
+#| echo: FALSE
+#| label: tbl-3
+#| tbl-cap: "Each grade's performance on the ELA state test in their respective year, by district (truncated)"
+
+district_ela_all |>  
+  slice_head(n = 4) |>
   knitr::kable()
 ```
 
-A lot of the data I found for my final project has already been tidied as it is not a novel concept and something that some people, especially from my backgrounds, are passionate about as well. To increase the complexity, I will try to show an analysis of several groups impacted by weapons manufacturing, while showing how it's worsened throughout time to portray the exacerbation.
+```{r}
+#| echo: FALSE
+#| label: tbl-4
+#| tbl-cap: "Each grade's performance on the ELA state test in their respective year, by district (truncated)"
+
+district_math_all |>  
+  slice_head(n = 4) |>
+  knitr::kable()
+```
+
+```{r}
+#| echo: FALSE
+#| label: tbl-5
+#| tbl-cap: "Each grade's performance on the ELA state test in their respective year, by school, arranged by DBN (truncated)"
+
+school_ela_all |>  
+  slice_head(n = 4) |>
+  knitr::kable()
+```
+
+```{r}
+#| echo: FALSE
+#| label: tbl-6
+#| tbl-cap: "Each grade's performance on the ELA state test in their respective year, by school, arranged by DBN (truncated)" 
+
+school_math_all |>  
+  slice_head(n = 4) |>
+  knitr::kable() 
+
+school_math_all |>
+  filter(`School Name` %in% c("NEW DESIGN MIDDLE SCHOOL", "J.H.S. 067 LOUIS PASTEUR"),
+         Year == 2019) |>
+  mutate(
+    `# Level 3+4` = as.numeric(`# Level 3+4`),
+    `Number Tested` = as.numeric(`Number Tested`),
+    prop_level_3_4 = `# Level 3+4` / `Number Tested`
+  ) |>
+  filter(Grade != "All Grades") |>
+  ggplot(aes(x = Grade, y = prop_level_3_4, fill = `School Name`)) +
+  geom_col(position = "dodge") +
+  scale_y_continuous(labels = scales::percent_format()) +
+  labs(
+    title = "Proportion of Students Scoring at Levels 3+4 by Grade",
+    subtitle = "P.S. 171 Patrick Henry vs The Lexington Academy, 2019",
+    x = "Grade",
+    y = "Proportion of Students (Levels 3+4)",
+    fill = "School"
+  ) +
+  theme_minimal()
+```
 
 ## Potential data issues
+CHOOSE 3 SCHOOLS FROM WEALTHIEST DISTRICTS FROM THE WEBSITE YOU EMAILED YOURSELF AND CHOOSE 3 SCHOOLS FROM THE POOREST DISTRICTS I.E. HIGHER PERCENTAGE OF STUDENTS WITH ECONOMIC DISADVANTAGE (include percent disadvantaged from https://data.nysed.gov/enrollment.php?year=2024&instid=800000047254)
 
-I wonder if I can really make a strong argument for the exacerbation over time. That is, I'm not sure how much of the portrayal I plan to make will rely on the viewer making some assumptions, and whether or not the statements I will make based on the data I collect will be convincing enough. Given that my identity will be called into this project, there might be moments where it'll hit too close to home. I am perfectly capable of handling any negative emotions should they arise, but I highly doubt they will as I've managed these kinds regarding my identity well for very long now. 
-
-Additionally, because I intend to incorporate so much data, it will be a challenge to synthesize and comprehend all of it, but that's a challenge I'm willing to take on.
+Due to the very large population of the NYC public school system, I have to find a manageable number of schools in each district (within the dataset) to analyze and explore their performance changes throughout the years. I have provided an example in the last (sixth) table where I selected two schools and divided t
 
 ## Misc
 
