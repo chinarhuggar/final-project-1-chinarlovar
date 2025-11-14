@@ -29,6 +29,7 @@ citation-location: margin
 library(tidyverse) 
 library(ggplot2)
 library(readxl)
+library(naniar)
 ```
 
 ## Data
@@ -42,32 +43,6 @@ district_math_all <- read_excel("data/district-math-results-2018-2025-public.xls
 school_ela_all <- read_excel("data/school-math-results-2018-2025-public.xlsx", sheet = 2)
 school_math_all <- read_excel("data/school-math-results-2018-2025-public.xlsx", sheet = 2)
 ```
-
-::: {.callout-important collapse=true}
-## Memo format
-
-Like all other submissions for this course, we expect the memo to be **neat and well organized**.
-
-A memo is a short, polished report. Meaning, it should be well written and thoughtfully laid out. Some neatness and organizational hints/tips (not an exhaustive list):
-
-- There should be absolutely no code in your report --- don’t hide it; code should not be visible/accessible.
-- Include a date indicating when report was created.
-- There should be no tibbles/data frames or raw R output --- should use tables (avoid unnecessarily long output)!
-- Any plots or graphics should be polished (appropriate labels and/or captions).
-- All figures and tables should be properly labeled and referenced --- must make use of quarto cross-referencing.
-- Should use heading and sub-headings appropriately.
-- Remove prompts and instructions meant to assist students.
-- Should include a link to project’s GitHub repo.
-- GitHub repo should be well organized and have a few commits (no templates, commit of most recent work)
-
-
-:::
-
-::: {.callout-warning collapse=true}
-GitHub (free account) cannot store large files. If you try to commit and push a large dataset you will have an ERROR! Any file over 100 MB (100,000 KB) needs to be added to the `.gitignore` file BEFORE committing.
-
-**We may need to do that for files in your final project!**
-:::
 
 
 ::: {.callout-tip icon=false}
@@ -107,6 +82,21 @@ I chose this data because it combines two things that mean everything to me: My 
 
 ## Data quality & complexity check 
 
+The data mostly appears tidy as I assume it was made for public viewing and for public information on the NYC DOE schools. There is no missingness for any of the dataframes, as showed by the naniar visualization.
+
+```{r} 
+#| echo: FALSE 
+
+vis_miss(citywide_ela_all)
+vis_miss(citywide_math_all)
+vis_miss(district_ela_all)
+vis_miss(district_math_all)
+vis_miss(school_ela_all)
+vis_miss(citywide_ela_all)
+vis_miss(citywide_ela_all)
+vis_miss(school_math_all)
+```
+
 
 ```{r} 
 #| echo: FALSE
@@ -123,7 +113,7 @@ citywide_ela_all |>
 ```{r} 
 #| echo: FALSE
 #| label: tbl-2
-#| tbl-cap: "Each grade's performance on the Math state test in their respective yearm citywide (truncated)"
+#| tbl-cap: "Each grade's performance on the Math state test in their respective year, citywide (truncated)"
 
 citywide_math_all |>  
   slice_head(n = 4) |>
@@ -145,7 +135,7 @@ district_ela_all |>
 ```{r}
 #| echo: FALSE
 #| label: tbl-4
-#| tbl-cap: "Each grade's performance on the ELA state test in their respective year, by district (truncated)"
+#| tbl-cap: "Each grade's performance on the Math state test in their respective year, by district (truncated)"
 
 district_math_all |>  
   slice_head(n = 4) |>
@@ -165,7 +155,7 @@ school_ela_all |>
 ```{r}
 #| echo: FALSE
 #| label: tbl-6
-#| tbl-cap: "Each grade's performance on the ELA state test in their respective year, by school, arranged by DBN (truncated)" 
+#| tbl-cap: "Each grade's performance on the Math state test in their respective year, by school, arranged by DBN (truncated)" 
 
 school_math_all |>  
   slice_head(n = 4) |>
@@ -185,7 +175,7 @@ school_math_all |>
   scale_y_continuous(labels = scales::percent_format()) +
   labs(
     title = "Proportion of Students Scoring at Levels 3+4 by Grade",
-    subtitle = "P.S. 171 Patrick Henry vs The Lexington Academy, 2019",
+    subtitle = "New Design Middle School vs JHS 607 Louis Pasteur, 2019",
     x = "Grade",
     y = "Proportion of Students (Levels 3+4)",
     fill = "School"
@@ -194,10 +184,9 @@ school_math_all |>
 ```
 
 ## Potential data issues
-CHOOSE 3 SCHOOLS FROM WEALTHIEST DISTRICTS FROM THE WEBSITE YOU EMAILED YOURSELF AND CHOOSE 3 SCHOOLS FROM THE POOREST DISTRICTS I.E. HIGHER PERCENTAGE OF STUDENTS WITH ECONOMIC DISADVANTAGE (include percent disadvantaged from https://data.nysed.gov/enrollment.php?year=2024&instid=800000047254)
 
-Due to the very large population of the NYC public school system, I have to find a manageable number of schools in each district (within the dataset) to analyze and explore their performance changes throughout the years. I have provided an example in the last (sixth) table where I selected two schools and divided t
+Due to the very large population of the NYC public school system, I have to find a manageable number of schools in each district (within the dataset) to analyze and explore their performance changes throughout the years. I have provided an example using @tbl-6 where I selected two schools and divided the number of students who received proficient or exceeds proficiency by the total number of students who took the state test that year, by grade. Some schools are only K-5, some are 6-8, and some are K-8, so I will likely focus on 6-8 schools (junior high/middle school) as they have students who have taken a few years of standardized tests already. I need to make the data more complex and might add onto the median family income information of each district, but I can't find much, to make this analysis more complex.
 
 ## Misc
 
-N/A (for now)
+For the second phase, I will choose three schools from the wealthiest district, 3, and 3 from the most disadvantaged, 12. This [data](https://data.cccnewyork.org/data/map/1370/student-economic-status#1370/a/5/1610/127/sD1/a) was based off of the percentage of students that qualify for free or reduced lunch, an income requirement of about $40k for free or around $55k for reduced for a family of 4. After showing the discrepancy of test performance, I will analyze the difference of state test performance of the 3 schools in district 12 throughout the years and see if it's improved. Will include percent disadvantaged from [this source](https://data.nysed.gov/).
