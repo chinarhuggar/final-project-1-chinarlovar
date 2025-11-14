@@ -175,7 +175,7 @@ school_math_all |>
   scale_y_continuous(labels = scales::percent_format()) +
   labs(
     title = "Proportion of Students Scoring at Levels 3+4 by Grade",
-    subtitle = "New Design Middle School vs JHS 607 Louis Pasteur, 2019",
+    subtitle = "New Design Middle School vs JHS 067 Louis Pasteur, 2019",
     x = "Grade",
     y = "Proportion of Students (Levels 3+4)",
     fill = "School"
