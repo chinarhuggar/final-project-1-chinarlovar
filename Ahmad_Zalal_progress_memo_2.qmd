@@ -1,0 +1,111 @@
+---
+title: "Progress Memo 2"
+subtitle: |
+  | Final Project 
+  | Data Science 1 with R (STAT 301-1)
+author: "Zalal Ahmad"
+pagetitle: "PM2 Zalal Ahmad"
+
+format:
+  html:
+    toc: true
+    toc-depth: 4
+    toc-location: left
+    embed-resources: true
+    link-external-newwindow: true
+
+execute:
+  warning: false
+
+from: markdown+emoji
+reference-location: margin
+citation-location: margin
+---
+
+## Libraries
+```{r}
+#| echo: false 
+
+library(tidyverse) 
+library(ggplot2)
+library(readxl)
+library(naniar)
+```
+
+## Data
+```{r} 
+#| echo: FALSE 
+
+citywide_ela_all <- read_excel("data/citywide-ela-results-2018-2025-public.xlsx", sheet = 2)
+citywide_math_all <- read_excel("data/citywide-math-results-2018-2025-public.xlsx", sheet = 2)
+district_ela_all <- read_excel("data/district-math-results-2018-2025-public.xlsx", sheet = 2)
+district_math_all <- read_excel("data/district-math-results-2018-2025-public.xlsx", sheet = 2)
+school_ela_all <- read_excel("data/school-math-results-2018-2025-public.xlsx", sheet = 2)
+school_math_all <- read_excel("data/school-math-results-2018-2025-public.xlsx", sheet = 2) 
+library(tidyverse)
+
+student_econ <- tribble(
+  ~District, ~Pct_EconNeed,
+  "Upper West Side (3)",                           0.471,
+  "Stuyvesant Town, Upper East Side (2)",          0.525,
+  "S. Brooklyn, Park Slope, Sunset Park (15)",     0.558,
+  "Bayside, Douglaston, Little Neck (26)",         0.565,
+  "Staten Island (31)",                            0.565,
+  "Brooklyn Hts, Downtown Brooklyn (13)",          0.618,
+  "Lower East Side (1)",                           0.632,
+  "Jamaica, Forest Hills (28)",                    0.658,
+  "Flatbush, Midwood, Sheepshead Bay (22)",        0.686,
+  "Flushing, Whitestone (25)",                     0.691,
+  "Long Island City, Astoria (30)",                0.703,
+  "Gravesend, Coney Island (21)",                  0.715,
+  "Queens Village, Rosedale, Hollis (29)",         0.716,
+  "Williamsburg, Greenpoint (14)",                 0.716,
+  "Jamaica, Howard Beach, Rockaways (27)",         0.743,
+  "Bay Ridge, Bensonhurst (20)",                   0.755,
+  "Sunnyside, Woodside, Jackson Heights (24)",     0.758,
+  "East Flatbush, Canarsie (18)",                  0.766,
+  "Crown Heights (17)",                            0.789,
+  "Eastchester, Baychester, Co-op City (11)",      0.795,
+  "Central Harlem (5)",                            0.799,
+  "East Harlem (4)",                               0.810,
+  "Bedford Stuyvesant (16)",                       0.817,
+  "Washington Heights (6)",                        0.818,
+  "Riverdale, Kingsbridge, Fordham (10)",          0.824,
+  "Hunts Point, Port Morris (8)",                  0.826,
+  "Bushwick (32)",                                 0.833,
+  "East New York (19)",                            0.871,
+  "Brownsville, Ocean Hill (23)",                  0.873,
+  "Mott Haven (7)",                                0.907,
+  "East Tremont, Morris Heights (9)",              0.913,
+  "Crotona Park, Morrisania, Melrose (12)",        0.920
+)
+```
+
+
+::: {.callout-tip icon=false}
+
+## Github Repo Link
+
+[Zalal Ahmad's GitHub Link](https://github.com/stat301-1-2025-fall/final-project-1-chinarlovar)
+
+::: 
+
+## Data Visualizing
+
+The bar graph below compares the districts by their percentage of students that fall under economic need status, a status that we previously noted was for students that qualify for free or reduced lunch, an income requirement of about $40k for free or around $55k for reduced for a family of 4.
+
+New York City is a unique case when it comes to educational segregation, because almost all of the districts have a majority of students with an economic need status, so the factors of accessibility to external support such as after-school tutoring and community tutoring centers plays a big role.
+```{r} 
+#| echo: FALSE 
+
+student_econ |>
+  ggplot(aes(x = Pct_EconNeed, y = fct_reorder(District, Pct_EconNeed))) + 
+  geom_col(fill = "skyblue") + 
+  scale_y_discrete(limits = rev) + 
+  labs(
+    x = "Percentage of Students With Economic Need Status", 
+    y = "District"
+  ) + 
+  theme_grey()
+```
+
