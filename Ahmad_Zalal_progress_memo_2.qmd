@@ -193,7 +193,7 @@ student_econ |>
 
 When highlighting the districts that have the highest percentages of students with an economic need status, it is important to ask, what are the responses from policies and the government? Are they mostly positive, negative? 
 
-@tbl-2  with data from [Class Size] Matters(https://classsizematters.org/total-cuts-to-nyc-school-budgets-as-of-may-22-2023/?utm_source=chatgpt.com) illustrates each district's budget change percentage and arranges them in order from least to greatest. Corroborating with the information from @tbl-1, we see that the 4 out of the 5 districts (10, 12, 9, and 18) that received the highest budget cuts have a percentage of students with economic need status greater than 75%. This is an unfortunate response, as schools with high rates of students with statuses of economic need are receiving less funds instead of financial support to better support their already disadvantaged students. 
+@tbl-2  with data from [Class Size Matters](https://classsizematters.org/total-cuts-to-nyc-school-budgets-as-of-may-22-2023/?utm_source=chatgpt.com) illustrates each district's budget change percentage and arranges them in order from least to greatest. Corroborating with the information from @tbl-1, we see that the 4 out of the 5 districts (10, 12, 9, and 18) that received the highest budget cuts have a percentage of students with economic need status greater than 75%. This is an unfortunate response, as schools with high rates of students with statuses of economic need are receiving less funds instead of financial support to better support their already disadvantaged students. 
 ```{r} 
 #| echo: FALSE 
 #| label: tbl-2
@@ -216,18 +216,87 @@ budget_cuts |>
   labs(y = "Budget Change %", x = "Districts")
 ```
 
+How do students across districts perform? @tbl-3 and @tbl-4 display test performance by district for the ELA and Math State Test, respectively. Students receive one of four levels: 1, 2, 3 or 4, where 1 is below standards, 2 is partial comprehension, 3 is proficient, and 4 is exceeding proficiency. A score of 3 or 4 signifies success for the NYC DOE, so it will be used as a metric of good performance in this study. 
+
+```{r}
+#| echo: FALSE 
+#| label: tbl-3
+#| tbl-cap: "Student Performance on ELA State Test, by district (2019)" 
+
+district_ela_all |> 
+  filter(Year == 2019, Grade == "All Grades") |>
+  ggplot(aes(x = reorder(District, -`% Level 3+4`), y = `% Level 3+4`)) +
+  geom_col(fill = "#BF2F13") +
+  coord_flip() + 
+  labs(x = "District", y = "% of Students in Levels 3 or 4")
+
+
+```
+
+```{r}
+#| echo: FALSE 
+#| label: tbl-4
+#| tbl-cap: "Student Performance on Math State Test, by district (2019)" 
+
+district_math_all |> 
+  filter(Year == 2019, Grade == "All Grades") |>
+  ggplot(aes(x = reorder(District, -`% Level 3+4`), y = `% Level 3+4`)) +
+  geom_col(fill = "#117DD1") +
+  coord_flip() +
+  labs(x = "District", y = "% of Students in Levels 3 or 4")
+  
+```
+
+AAAAAAAAAAAAAAAAA
+```{r}
+#| echo: FALSE
+
+start_row <- which(budget_cuts$`Row Labels` == "District")
+
+budget_cuts_clean <- budget_cuts |> 
+  slice(start_row:n()) |> 
+  filter(
+    `Row Labels` != "District",
+    `Row Labels` != "Grand Total",
+    `Row Labels` != "75"              
+  ) |>
+  rename(District = `Row Labels`) |>     
+  mutate(`Budget Change %` = as.numeric(`Budget Change %`)) 
+
+district_math_clean <- district_math_all |>
+  filter(Year == 2019, Grade == "All Grades") |>
+  mutate(`% Level 3+4` = as.numeric(`% Level 3+4`))  
+
+district_math_clean <- district_math_clean |>
+  mutate(District = as.numeric(District))
+
+budget_cuts_clean <- budget_cuts_clean |>
+  mutate(District = as.numeric(District))
+
+district_joined <- district_math_clean |>
+  inner_join(budget_cuts_clean, by = "District") 
+
+district_joined |> 
+  slice_head(n = 11) |>
+  knitr::kable()
+
+
+```
+
+
 ```{r} 
 #| echo: FALSE
-# When returned, consider making univariate and bivariate graphs that talk about the funding cuts per district and their 
+# When returned, consider making univariate and bivariate graphs that talk about the funding cuts per district and their performance
 ```
 
 As previously mentioned, factors outside of funding and how many of the students at school is economically disadvantaged influence student performance and opportunities for educational mobility like tutoring centers. 
 
-When crime rates are higher, tutoring centers are less likely to invest in opening franchises as it doesn't seem like a profitable decision. Even the people most dedicated to making sure everyone has access to education have to consider how economically sustainable their decisions are to maintain their company and employee salary. This also applies to public schools since they have limited funding from the government that, as shown in previous analyses, gets cut even further. Faculty and teachers that value the importance of education highly can only do as much as their budgets let them. (reword and cut down, try to make it more centered around legitimate datat by citing it, maybe make this bivariate by joining datasets by common neighborhood name like using them as a key)
+[Source](https://www.vitalcitynyc.org/dataviz/crime-rates-vary-greatly-by-neighborhood-and-precinct ) When crime rates are higher, tutoring centers are less likely to invest in opening franchises as it doesn't seem like a profitable decision. Even the people most dedicated to making sure everyone has access to education have to consider how economically sustainable their decisions are to maintain their company and employee salary. This also applies to public schools since they have limited funding from the government that, as shown in previous analyses, gets cut even further. Faculty and teachers that value the importance of education highly can only do as much as their budgets let them. (reword and cut down, try to make it more centered around legitimate data by citing it, maybe make this bivariate by joining datasets by common neighborhood name like using them as a key)
 ```{r} 
 #| echo: FALSE
-#| label: tbl-3
-#| tbl-cap: "NYC Neighborhoods with the highest crime rates"
+#| label: tbl-5
+#| tbl-cap: "NYC Neighborhoods with the highest crime rates" 
+
 crime_rates_clean <- crime_rates |>
   group_by(neighborhood) |>
   summarise(total_major_crime_rate = mean(total_major_crime_rate))
@@ -237,6 +306,6 @@ crime_rates_clean |>
   slice_head(n = 19) |> 
   mutate(neighborhood = fct_reorder(neighborhood, total_major_crime_rate)) |>
   ggplot(aes(x = neighborhood, y = total_major_crime_rate)) +
-  geom_col(fill = "darkred") +
+  geom_col(fill = "forestgreen") +
   coord_flip() 
 ```
