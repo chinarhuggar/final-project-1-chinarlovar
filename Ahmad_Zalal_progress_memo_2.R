@@ -80,4 +80,14 @@ crime_rates <- tribble(
   111, "Bayside, Douglastown, Little Neck", "Queens", 270, 0.8, 225, 618.6, 2297.67,
   123, "Tottenville, Woodrow, Great Kills", "Staten Island", 255.1, 1, 231.3, 269, 2070.72,
   66, "Borough Park, Ocean Parkway", "Brooklyn", 331.1, 1.9, 281.4, 314.1, 1865.35
-)
+) 
+
+district_joined |>
+  ggplot(aes(x = `Budget Change %`, y = `% Level 3+4`)) +
+  geom_point(size = 3, color = "#117DD1") +
+  geom_smooth(method = "lm", se = FALSE, color = "black") +
+  labs(
+    x = "Budget Change (%)",
+    y = "% of Students at Levels 3 or 4",
+    title = "Relationship Between Budget Cuts and Math Performance (2019)"
+  )

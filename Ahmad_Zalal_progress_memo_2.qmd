@@ -247,9 +247,11 @@ district_math_all |>
   
 ```
 
-AAAAAAAAAAAAAAAAA
+The previous tables are a univariate analysis, intentionally kept at one variable so that scores by district and student performances can be fleshed out and better analyzed by district. We can join the two datasets in @tbl-5 (with the natural key "District", and with the performance relying on math) that we have concerning these two to provide an even clearer analysis on the relationship between student performance and budget cuts.
 ```{r}
 #| echo: FALSE
+#| label: tbl-5
+#| tbl-cap: "Data table created by joining the dataframes budget_cuts and district_math_all, scores by district in 2019" 
 
 start_row <- which(budget_cuts$`Row Labels` == "District")
 
@@ -277,10 +279,26 @@ district_joined <- district_math_clean |>
   inner_join(budget_cuts_clean, by = "District") 
 
 district_joined |> 
-  slice_head(n = 11) |>
+  slice_head(n = 5) |>
   knitr::kable()
+```
 
+Using our joined dataset to understand a relation between budget cuts and student performance, we can see in @tbl-6 that the points further to the left, i.e. the districts that had the lower percent of students in levels 3 or 4, are darker/more filled in. We can assume that, while not fully guaranteed, there is a pattern of districts that don't perform as well receiving budget cuts. While not all of them, it seems that the points more on the left tend to be darker. This is an unfortunate reality for and response to already economically disadvantaged students. Additionally, budget cuts are determined by many factors, one of them being declining enrollment rates. The worse a student performs, the more likely they are to be removed or stop showing up, leading to a decline in enrollment rates.
+```{r} 
+#| echo: FALSE 
+#| label: tbl-6
+#| tbl-cap: "Districts arranged by their % of Students in Levels 3 or 4" 
 
+district_joined |>
+  ggplot(aes(
+    x = fct_reorder(as.character(District), `% Level 3+4`, .desc = TRUE),
+    y = `% Level 3+4`,
+    alpha = `Budget Change %`
+  )) +
+  geom_point(color = "black") +
+  coord_flip() +
+  labs(x = "District",
+       y = "% of Students in Levels 3 or 4")
 ```
 
 
@@ -289,12 +307,15 @@ district_joined |>
 # When returned, consider making univariate and bivariate graphs that talk about the funding cuts per district and their performance
 ```
 
-As previously mentioned, factors outside of funding and how many of the students at school is economically disadvantaged influence student performance and opportunities for educational mobility like tutoring centers. 
+As previously mentioned, factors outside of funding or how many of the students at school are economically disadvantaged influence student performance and opportunities for educational mobility, such as tutoring centers. Even though most school districts have over half of their students qualify as economically "needy," there is still a discrepancy in performance that can  be attributed these external factors. Accessibility to them are incredibly vital in boosting student performance and learning. 
 
-[Source](https://www.vitalcitynyc.org/dataviz/crime-rates-vary-greatly-by-neighborhood-and-precinct ) When crime rates are higher, tutoring centers are less likely to invest in opening franchises as it doesn't seem like a profitable decision. Even the people most dedicated to making sure everyone has access to education have to consider how economically sustainable their decisions are to maintain their company and employee salary. This also applies to public schools since they have limited funding from the government that, as shown in previous analyses, gets cut even further. Faculty and teachers that value the importance of education highly can only do as much as their budgets let them. (reword and cut down, try to make it more centered around legitimate data by citing it, maybe make this bivariate by joining datasets by common neighborhood name like using them as a key)
+When [crime rates](https://www.vitalcitynyc.org/dataviz/crime-rates-vary-greatly-by-neighborhood-and-precinct) are higher, tutoring centers are less likely to invest in opening franchises as it doesn't seem like a profitable decision. @tbl-7 displays the NYC neighborhoods with the highest crime rates. Renowned tutoring center Mathnasium has several locations across NYC, but they tend to be in "safer" areas such as Forest Hills, Park Slope, Fresh Meadows, Bay Ridge, Upper West Side, Upper East Side, and Bayside.  
+
+Even the people most dedicated to making sure everyone has access to education have to consider how economically sustainable their decisions are to maintain their company and employee salary. This also applies to public schools since they have limited funding from the government that, as shown in previous analyses, gets cut even further. Faculty and teachers that value the importance of education highly can only do as much as their budgets let them. 
+
 ```{r} 
 #| echo: FALSE
-#| label: tbl-5
+#| label: tbl-7
 #| tbl-cap: "NYC Neighborhoods with the highest crime rates" 
 
 crime_rates_clean <- crime_rates |>
@@ -305,7 +326,10 @@ crime_rates_clean |>
   arrange(desc(total_major_crime_rate)) |> 
   slice_head(n = 19) |> 
   mutate(neighborhood = fct_reorder(neighborhood, total_major_crime_rate)) |>
-  ggplot(aes(x = neighborhood, y = total_major_crime_rate)) +
+  ggplot(aes(x = neighborhood, y = total_major_crime_rate)) + 
   geom_col(fill = "forestgreen") +
-  coord_flip() 
+  coord_flip() + 
+  labs(x = "Neighborhood", y = "Total Crime Rate")
 ```
+
+(Focus on three schools in the least economically needy and three the most economically needy, maybe facet so that there are 9 total that compare each school to each other, then focus on the three needy ones and see if they've improved in performance over the years. this requires finding 3 schools in the math state test that had a lot of level 3/4 scorers in the 6-8 years for 2022, then finding 3 schools in poorest districts that had really few level 3/4 scorers, then focusing on those three schools and seeing if they progressed through the years).
