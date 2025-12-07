@@ -91,3 +91,140 @@ district_joined |>
     y = "% of Students at Levels 3 or 4",
     title = "Relationship Between Budget Cuts and Math Performance (2019)"
   )
+
+# First Plot 
+
+#| echo: FALSE 
+#| label: tbl-1
+#| tbl-cap: "Each district's percentage of students that maintain an economic need status"
+
+student_econ |>
+  ggplot(aes(x = Pct_EconNeed, y = fct_reorder(District, Pct_EconNeed))) + 
+  geom_col(fill = "skyblue") + 
+  scale_y_discrete(limits = rev) + 
+  labs(
+    x = "Percentage of Students With Economic Need Status", 
+    y = "District"
+  ) + 
+  theme_grey() 
+
+# Second Plot
+
+#| echo: FALSE 
+#| label: tbl-2
+#| tbl-cap: "Each district's percentage decrease in funds"
+
+budget_cuts_sliced <- which(budget_cuts$`Row Labels` == "District")
+
+budget_cuts <- budget_cuts |>
+  mutate(`Budget Change %` = as.numeric(`Budget Change %`))
+
+budget_cuts |> 
+  slice(budget_cuts_sliced:n()) |> 
+  filter(`Row Labels` != "Grand Total",
+         `Row Labels` != "District", 
+         `Row Labels` != "75") |>
+  ggplot(aes(x = fct_reorder(`Row Labels`, `Budget Change %`, .desc = TRUE), y = `Budget Change %`)) + 
+  geom_col(fill = "#C3B1E1") +
+  scale_y_continuous(limits = c(0, .10)) + 
+  coord_flip() + 
+  labs(y = "Budget Change %", x = "Districts") 
+
+# Third Plot 
+
+#| echo: FALSE 
+#| label: tbl-3
+#| tbl-cap: "Student Performance on ELA State Test, by district (2019)" 
+
+district_ela_all |> 
+  filter(Year == 2019, Grade == "All Grades") |>
+  ggplot(aes(x = reorder(District, -`% Level 3+4`), y = `% Level 3+4`)) +
+  geom_col(fill = "#BF2F13") +
+  coord_flip() + 
+  labs(x = "District", y = "% of Students in Levels 3 or 4")
+
+# Fourth Plot:
+
+#| echo: FALSE 
+#| label: tbl-4
+#| tbl-cap: "Student Performance on Math State Test, by district (2019)" 
+
+district_math_all |> 
+  filter(Year == 2019, Grade == "All Grades") |>
+  ggplot(aes(x = reorder(District, -`% Level 3+4`), y = `% Level 3+4`)) +
+  geom_col(fill = "#117DD1") +
+  coord_flip() +
+  labs(x = "District", y = "% of Students in Levels 3 or 4") 
+
+# First Data Table: 
+
+#| echo: FALSE
+#| label: tbl-5
+#| tbl-cap: "Data table created by joining the dataframes budget_cuts and district_math_all, scores by district in 2019" 
+
+start_row <- which(budget_cuts$`Row Labels` == "District")
+
+budget_cuts_clean <- budget_cuts |> 
+  slice(start_row:n()) |> 
+  filter(
+    `Row Labels` != "District",
+    `Row Labels` != "Grand Total",
+    `Row Labels` != "75"              
+  ) |>
+  rename(District = `Row Labels`) |>     
+  mutate(`Budget Change %` = as.numeric(`Budget Change %`)) 
+
+district_math_clean <- district_math_all |>
+  filter(Year == 2019, Grade == "All Grades") |>
+  mutate(`% Level 3+4` = as.numeric(`% Level 3+4`))  
+
+district_math_clean <- district_math_clean |>
+  mutate(District = as.numeric(District))
+
+budget_cuts_clean <- budget_cuts_clean |>
+  mutate(District = as.numeric(District))
+
+district_joined <- district_math_clean |>
+  inner_join(budget_cuts_clean, by = "District") 
+
+district_joined |> 
+  slice_head(n = 5) |>
+  knitr::kable() 
+
+# Fifth Plot: 
+
+#| echo: FALSE 
+#| label: tbl-6
+#| tbl-cap: "Districts arranged by their % of Students in Levels 3 or 4" 
+
+district_joined |>
+  ggplot(aes(
+    x = fct_reorder(as.character(District), `% Level 3+4`, .desc = TRUE),
+    y = `% Level 3+4`,
+    alpha = `Budget Change %`
+  )) +
+  geom_point(color = "black") +
+  coord_flip() +
+  labs(x = "District",
+       y = "% of Students in Levels 3 or 4") 
+
+# Sixth Plot: 
+
+#| echo: FALSE
+#| label: tbl-7
+#| tbl-cap: "NYC Neighborhoods with the highest crime rates" 
+
+crime_rates_clean <- crime_rates |>
+  group_by(neighborhood) |>
+  summarise(total_major_crime_rate = mean(total_major_crime_rate))
+
+crime_rates_clean |> 
+  arrange(desc(total_major_crime_rate)) |> 
+  slice_head(n = 19) |> 
+  mutate(neighborhood = fct_reorder(neighborhood, total_major_crime_rate)) |>
+  ggplot(aes(x = neighborhood, y = total_major_crime_rate)) + 
+  geom_col(fill = "forestgreen") +
+  coord_flip() + 
+  labs(x = "Neighborhood", y = "Total Crime Rate") 
+
+
