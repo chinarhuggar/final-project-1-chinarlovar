@@ -5,6 +5,10 @@
 # from an already made neighborhood with crime rate data frame because 
 # the previously made one had multiple neighborhoods in each observation. 
 # By creating the new, second one, I was able to join the data sets easier. 
+# I tried using online search and the data science club members for help 
+# and they couldn't figure it out either, and this seemed like a quicker fix, 
+# although tedious...
+
 
 library(tidyverse) 
 library(ggplot2)
@@ -194,4 +198,4 @@ district_neighborhood_cross <- tibble(
                  6679.30, 2898.49, 4910.85, 3543.82, 8659.37, 4076.49,
                  3174.93, 2297.67, 6554.48, 3052.47, 3353.11, 4146.74,
                  6002.88, 4615.44)
-)
+) 

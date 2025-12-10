@@ -68,7 +68,7 @@ New York City is a unique case when it comes to educational segregation, because
 ```{r} 
 #| echo: FALSE 
 #| label: fig-1
-#| tbl-cap: "Each district's percentage of students that maintain an economic need status"
+#| fig-cap: "Each district's percentage of students that maintain an economic need status"
 
 student_econ |>
   ggplot(aes(x = Pct_EconNeed, y = fct_reorder(District, Pct_EconNeed))) + 
@@ -77,8 +77,7 @@ student_econ |>
   labs(
     x = "Percentage of Students With Economic Need Status", 
     y = "District"
-  ) + 
-  theme_grey()
+  ) 
 ``` 
 
 When highlighting the districts that have the highest percentages of students with an economic need status, it is important to ask, what are the responses from policies and the government? Are they mostly positive, negative? 
@@ -87,7 +86,7 @@ When highlighting the districts that have the highest percentages of students wi
 ```{r} 
 #| echo: FALSE 
 #| label: fig-2
-#| tbl-cap: "Each district's percentage decrease in funds"
+#| fig-cap: "Each district's percentage decrease in funds"
 
 budget_cuts_sliced <- which(budget_cuts$`Row Labels` == "District")
 
@@ -113,7 +112,7 @@ How do students across districts perform? @fig-3 and @fig-4 display test perform
 ```{r}
 #| echo: FALSE 
 #| label: fig-3
-#| tbl-cap: "Student Performance on ELA State Test, by district (2019)" 
+#| fig-cap: "Student Performance on ELA State Test, by district (2019)" 
 
 district_ela_all |> 
   filter(Year == 2019, Grade == "All Grades") |>
@@ -128,7 +127,7 @@ district_ela_all |>
 ```{r}
 #| echo: FALSE 
 #| label: fig-4
-#| tbl-cap: "Student Performance on Math State Test, by district (2019)" 
+#| fig-cap: "Student Performance on Math State Test, by district (2019)" 
 
 district_math_all |> 
   filter(Year == 2019, Grade == "All Grades") |>
@@ -181,7 +180,7 @@ Using our joined dataset to understand a relation between budget cuts and studen
 ```{r} 
 #| echo: FALSE 
 #| label: fig-5
-#| tbl-cap: "Districts arranged by their % of Students in Levels 3 or 4" 
+#| fig-cap: "Districts arranged by their % of Students in Levels 3 or 4" 
 
 district_joined |>
   ggplot(aes(
