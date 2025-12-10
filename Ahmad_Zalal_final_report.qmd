@@ -1,6 +1,9 @@
 ---
-title: "Zalal Ahmad Final Report"
+title: " Discrepancies Of Test Scores Across NYC Public School Districts 
+and Why They Occur"
+
 subtitle: |
+  |
   | Final Project 
   | Data Science 1 with R (STAT 301-1)
 author: "Zalal Ahmad"
@@ -56,11 +59,42 @@ what's left:
 
 - end off with community efforts but keep it short to add onto executive report
 
-# Discrepancies Of Test Scores Across NYC Public School Districts 
+# Introduction:
 
-## Data Visualizing
+In this project, we will analyze data from a variety of sources, mostly 
+pertaining to students. This data includes percentage of economically disadvantaged
+students per district, test performance by district, budget changes by district, number of unhoused students per district, and crime rates in each NYC neighborhood. We will utilize this data to draw conclusions about the discrepancies of test performance across NYC school districts by examining how these discrepancies look like number-wise, where they tend to be
+concentrated, and the factors that cause these discrepancies. 
 
-# Economic Disadvantage Rates and Government Response 
+A primary motivation for me choosing this project was being from New York and seeing the discrepancies and education inequity firsthand. Facing somewhat fewer challenges than some of my peers or other students in different districts allowed me to then pursue academics more devoutly, which then inspired me to create a project that could put into conscise perspectives where the issues arise and what the numbers behind said issues look like. A curiosity that guided me was why there was such a large discrepancy between districts despite the high rates economic inequality spanning virtually every borough, with almost all boroughs having a majority of its student maintaining an economically disadvantaged status. This led me to questioning what other factors could contribute to the score differences.
+
+# Data Overview & Quality: 
+
+Below are the datasets imported from online and their information. As a remark for all of the datasets, almost all dbl or character variables that just involved whole numbers had to be changed to int variables to be able to make joins or match other dataframes' int variables:
+
+citywide_ela_all: This is a dataframe that provides information on the performance of each grade across the city for the ELA state test from the years of 2018 to 2025 with no missingness. In it, there are 15 variables, 42 observations, with a combination of character and dbl variables.
+
+citywide_math_all: This is a dataframe that provides information on the performance of each grade across the city for the Math State Test from the years of 2018 to 2025  with no missingness. In it, there are 15 variables, 42 observations, with a combination of character and dbl variables.
+
+district_ela_all: This is a dataframe that provides information on the performance of each district across the city for the ELA State Test from the years of 2018 to 2025 with no missingness. In it, there are 16 variables, 1,344 observations, with a combination of character and dbl variables.
+
+district_math_all: This is a dataframe that provides information on the performance of each district across the city for the Math State Test from the years of 2018 to 2025 with no missingness. In it, there are 16 variables, 1,344 observations, with a combination of character and dbl variables.
+
+school_ela_all: This is a dataframe that provides information on the performance of each school across the city for the ELA State Test from the years of 2018 to 2025 with no missingness. In it, there are 17 variables, 28,439 observations, with a combination of character and dbl variables.
+
+school_math_all: This is a dataframe that provides information on the performance of each school across the city for the Math State Test from the years of 2018 to 2025 with no missingness. In it, there are 17 variables, 28,439 observations, with a combination of character and dbl variables. 
+
+budget_cuts: This is a dataframe that provides information on the budget cuts of each district from the year 2023, with some missingness. However, this missingness is in parts we are not concerned with as we are only utilizing the information for each district's budget cut for the project, which has no missingness. In it, there are 6 variables, 57 observations, with all variables being chr.
+
+homeless_data_nyc: This is a dataframe that provides information on the amount of unhoused students in each school category, both districts and not districts, across the city in the 2023 - 2024 school year with no missingness. We are only concerned with the district categories as they are the focal point of this project, so we create a new dataset that extrapolates the data concering the districts. In it, there are 6 variables, 308 observations, with all variables as chr ones. 
+
+enrollment_number: This is a dataframe that provides information on the amount of students enrolled in each school category, both districts and not districts, across New York State in the 2023 - 2024 school year with no missingness. We are only concerned with the district categories as they are the focal point of this project, so we create a new dataset that extrapolates the data concenring the NYC school districts. In it, there are 26 variables, 718 observations, with all variables of as chr ones. 
+
+There weren't any significant issuses with the data, however, it is important to note that due to some school years data not being available likely due to privacy or lack of recent analysis, varying years had to be invoked. An example of this in this project is the budget cut data from "Class Size Matters" being from May 22, 2023 and the test scores being from 2019. This is because there was only a full and reliable budget cut dataset from the year of 2023 available on the internet, whereas other years, after searching extensively for them on distant parts of the internet, provided just the annual budget cut data for the NYC Department of Education as a whole. The test scores from 2019 were chosen as that was the year that tends to have the most test takers in the dataset, which spans 2018 to 2025. Afterwards, the exams were either canceled or optional due to COVID or parental preference of opting-out.
+
+# Data Exploration & Visualizing:
+
+## Economic Disadvantage Rates and Government Response 
 
 The bar graph, i.e. @fig-1, based on [data collected](https://data.cccnewyork.org/data/table/1370/student-economic-status#1370/1610/127/1/d) from 2014-2021, compares the districts by their percentage of students that fall under economic need status, a status that we previously noted was for students that qualify for free or reduced lunch, an income requirement of about $40k for free or around $55k for reduced for a family of 4.
 
@@ -105,7 +139,7 @@ budget_cuts |>
   labs(y = "Budget Change %", x = "Districts")
 ```
 
-# Test Performance By District 
+## Test Performance By District 
 
 How do students across districts perform? @fig-3 and @fig-4 display test performance by district for the ELA and Math State Test, respectively. Students receive one of four levels: 1, 2, 3 or 4, where 1 is below standards, 2 is partial comprehension, 3 is proficient, and 4 is exceeding proficiency. A score of 3 or 4 signifies success for the NYC DOE, so it will be used as a metric of good performance in this study. 
 
@@ -138,7 +172,7 @@ district_math_all |>
   
 ```
 
-# Budget Change By District
+## Budget Change By District
 
 The previous graphs are univariate analyses, intentionally kept at one variable so that scores by district and student performances can be fleshed out and better analyzed by district. We can join the two datasets in @tbl-1 (with the natural key "District", and with the performance relying on math) that we have concerning these two to provide an even clearer analysis on the relationship between student performance and budget cuts.
 ```{r}
@@ -194,7 +228,7 @@ district_joined |>
        y = "% of Students in Levels 3 or 4")
 ```
 
-# Crime Rates and Unhoused Students 
+## Crime Rates and Unhoused Students 
 
 As previously mentioned, factors outside of funding influence student performance and opportunities for educational mobility, such as tutoring centers. Even though most school districts have over half of their students qualify as economically "needy," there is still a discrepancy in performance that can  be attributed these external factors. Accessibility to them are incredibly vital in boosting student performance and learning. 
 
@@ -295,8 +329,10 @@ ggplot(
 ```
 
 
-## What Has Been Done & What We Can Do 
+# Conclusion: Summary, What Has Been Done, & What We Can Do 
 
 While the previous data analyses highlight *many* very unfortunate realities for students in the New York City public school system, there are plenty of efforts done to counter education and economic inequality. (maybe keep it short here and say that more is elaborated on the executive report as, despite it involving both data points and non-data analysis, it involves the latter more)
 
-(in executive report: so as to not treat this data report as a prescription of the fate of disadvantaged students, i have highlighted some efforts done to combat education and economic inequality)
+(in executive report: so as to not treat this data report as a prescription of the fate of disadvantaged students, i have highlighted some efforts done to combat education and economic inequality) 
+
+# References: 

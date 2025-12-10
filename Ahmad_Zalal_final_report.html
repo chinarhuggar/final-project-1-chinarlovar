@@ -2144,17 +2144,17 @@ vertical-align: -.125em;
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#discrepancies-of-test-scores-across-nyc-public-school-districts" id="toc-discrepancies-of-test-scores-across-nyc-public-school-districts" class="nav-link active" data-scroll-target="#discrepancies-of-test-scores-across-nyc-public-school-districts">Discrepancies Of Test Scores Across NYC Public School Districts</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction:</a></li>
+  <li><a href="#data-overview-quality" id="toc-data-overview-quality" class="nav-link" data-scroll-target="#data-overview-quality">Data Overview &amp; Quality:</a></li>
+  <li><a href="#data-exploration-visualizing" id="toc-data-exploration-visualizing" class="nav-link" data-scroll-target="#data-exploration-visualizing">Data Exploration &amp; Visualizing:</a>
   <ul>
-  <li><a href="#data-visualizing" id="toc-data-visualizing" class="nav-link" data-scroll-target="#data-visualizing">Data Visualizing</a></li>
-  </ul></li>
   <li><a href="#economic-disadvantage-rates-and-government-response" id="toc-economic-disadvantage-rates-and-government-response" class="nav-link" data-scroll-target="#economic-disadvantage-rates-and-government-response">Economic Disadvantage Rates and Government Response</a></li>
   <li><a href="#test-performance-by-district" id="toc-test-performance-by-district" class="nav-link" data-scroll-target="#test-performance-by-district">Test Performance By District</a></li>
   <li><a href="#budget-change-by-district" id="toc-budget-change-by-district" class="nav-link" data-scroll-target="#budget-change-by-district">Budget Change By District</a></li>
-  <li><a href="#crime-rates-and-unhoused-students" id="toc-crime-rates-and-unhoused-students" class="nav-link" data-scroll-target="#crime-rates-and-unhoused-students">Crime Rates and Unhoused Students</a>
-  <ul>
-  <li><a href="#what-has-been-done-what-we-can-do" id="toc-what-has-been-done-what-we-can-do" class="nav-link" data-scroll-target="#what-has-been-done-what-we-can-do">What Has Been Done &amp; What We Can Do</a></li>
+  <li><a href="#crime-rates-and-unhoused-students" id="toc-crime-rates-and-unhoused-students" class="nav-link" data-scroll-target="#crime-rates-and-unhoused-students">Crime Rates and Unhoused Students</a></li>
   </ul></li>
+  <li><a href="#conclusion-summary-what-has-been-done-what-we-can-do" id="toc-conclusion-summary-what-has-been-done-what-we-can-do" class="nav-link" data-scroll-target="#conclusion-summary-what-has-been-done-what-we-can-do">Conclusion: Summary, What Has Been Done, &amp; What We Can Do</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References:</a></li>
   </ul>
 </nav>
 </div>
@@ -2164,8 +2164,9 @@ vertical-align: -.125em;
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Zalal Ahmad Final Report</h1>
-<p class="subtitle lead"></p><div class="line-block">Final Project<br>
+<h1 class="title">Discrepancies Of Test Scores Across NYC Public School Districts and Why They Occur</h1>
+<p class="subtitle lead"></p><div class="line-block"><br>
+Final Project<br>
 Data Science 1 with R (STAT 301-1)</div><p></p>
 </div>
 
@@ -2211,14 +2212,29 @@ Github Repo Link
 <li><p>finish some analyses and check if they make sense,</p></li>
 <li><p>end off with community efforts but keep it short to add onto executive report</p></li>
 </ul>
-<section id="discrepancies-of-test-scores-across-nyc-public-school-districts" class="level1">
-<h1>Discrepancies Of Test Scores Across NYC Public School Districts</h1>
-<section id="data-visualizing" class="level2">
-<h2 class="anchored" data-anchor-id="data-visualizing">Data Visualizing</h2>
+<section id="introduction" class="level1">
+<h1>Introduction:</h1>
+<p>In this project, we will analyze data from a variety of sources, mostly pertaining to students. This data includes percentage of economically disadvantaged students per district, test performance by district, budget changes by district, number of unhoused students per district, and crime rates in each NYC neighborhood. We will utilize this data to draw conclusions about the discrepancies of test performance across NYC school districts by examining how these discrepancies look like number-wise, where they tend to be concentrated, and the factors that cause these discrepancies.</p>
+<p>A primary motivation for me choosing this project was being from New York and seeing the discrepancies and education inequity firsthand. Facing somewhat fewer challenges than some of my peers or other students in different districts allowed me to then pursue academics more devoutly, which then inspired me to create a project that could put into conscise perspectives where the issues arise and what the numbers behind said issues look like. A curiosity that guided me was why there was such a large discrepancy between districts despite the high rates economic inequality spanning virtually every borough, with almost all boroughs having a majority of its student maintaining an economically disadvantaged status. This led me to questioning what other factors could contribute to the score differences.</p>
 </section>
+<section id="data-overview-quality" class="level1">
+<h1>Data Overview &amp; Quality:</h1>
+<p>Below are the datasets imported from online and their information. As a remark for all of the datasets, almost all dbl or character variables that just involved whole numbers had to be changed to int variables to be able to make joins or match other dataframes’ int variables:</p>
+<p>citywide_ela_all: This is a dataframe that provides information on the performance of each grade across the city for the ELA state test from the years of 2018 to 2025 with no missingness. In it, there are 15 variables, 42 observations, with a combination of character and dbl variables.</p>
+<p>citywide_math_all: This is a dataframe that provides information on the performance of each grade across the city for the Math State Test from the years of 2018 to 2025 with no missingness. In it, there are 15 variables, 42 observations, with a combination of character and dbl variables.</p>
+<p>district_ela_all: This is a dataframe that provides information on the performance of each district across the city for the ELA State Test from the years of 2018 to 2025 with no missingness. In it, there are 16 variables, 1,344 observations, with a combination of character and dbl variables.</p>
+<p>district_math_all: This is a dataframe that provides information on the performance of each district across the city for the Math State Test from the years of 2018 to 2025 with no missingness. In it, there are 16 variables, 1,344 observations, with a combination of character and dbl variables.</p>
+<p>school_ela_all: This is a dataframe that provides information on the performance of each school across the city for the ELA State Test from the years of 2018 to 2025 with no missingness. In it, there are 17 variables, 28,439 observations, with a combination of character and dbl variables.</p>
+<p>school_math_all: This is a dataframe that provides information on the performance of each school across the city for the Math State Test from the years of 2018 to 2025 with no missingness. In it, there are 17 variables, 28,439 observations, with a combination of character and dbl variables.</p>
+<p>budget_cuts: This is a dataframe that provides information on the budget cuts of each district from the year 2023, with some missingness. However, this missingness is in parts we are not concerned with as we are only utilizing the information for each district’s budget cut for the project, which has no missingness. In it, there are 6 variables, 57 observations, with all variables being chr.</p>
+<p>homeless_data_nyc: This is a dataframe that provides information on the amount of unhoused students in each school category, both districts and not districts, across the city in the 2023 - 2024 school year with no missingness. We are only concerned with the district categories as they are the focal point of this project, so we create a new dataset that extrapolates the data concering the districts. In it, there are 6 variables, 308 observations, with all variables as chr ones.</p>
+<p>enrollment_number: This is a dataframe that provides information on the amount of students enrolled in each school category, both districts and not districts, across New York State in the 2023 - 2024 school year with no missingness. We are only concerned with the district categories as they are the focal point of this project, so we create a new dataset that extrapolates the data concenring the NYC school districts. In it, there are 26 variables, 718 observations, with all variables of as chr ones.</p>
+<p>There weren’t any significant issuses with the data, however, it is important to note that due to some school years data not being available likely due to privacy or lack of recent analysis, varying years had to be invoked. An example of this in this project is the budget cut data from “Class Size Matters” being from May 22, 2023 and the test scores being from 2019. This is because there was only a full and reliable budget cut dataset from the year of 2023 available on the internet, whereas other years, after searching extensively for them on distant parts of the internet, provided just the annual budget cut data for the NYC Department of Education as a whole. The test scores from 2019 were chosen as that was the year that tends to have the most test takers in the dataset, which spans 2018 to 2025. Afterwards, the exams were either canceled or optional due to COVID or parental preference of opting-out.</p>
 </section>
-<section id="economic-disadvantage-rates-and-government-response" class="level1">
-<h1>Economic Disadvantage Rates and Government Response</h1>
+<section id="data-exploration-visualizing" class="level1">
+<h1>Data Exploration &amp; Visualizing:</h1>
+<section id="economic-disadvantage-rates-and-government-response" class="level2">
+<h2 class="anchored" data-anchor-id="economic-disadvantage-rates-and-government-response">Economic Disadvantage Rates and Government Response</h2>
 <p>The bar graph, i.e. <a href="#fig-1" class="quarto-xref">Figure 1</a>, based on <a href="https://data.cccnewyork.org/data/table/1370/student-economic-status#1370/1610/127/1/d">data collected</a> from 2014-2021, compares the districts by their percentage of students that fall under economic need status, a status that we previously noted was for students that qualify for free or reduced lunch, an income requirement of about $40k for free or around $55k for reduced for a family of 4.</p>
 <p>New York City is a unique case when it comes to educational segregation, because almost all of the districts have a majority of students with an economic need status, so the factors of accessibility to external support such as after-school tutoring, community tutoring centers, and distinct neighborhood troubles influences the performance of students as well.</p>
 <div class="cell">
@@ -2252,8 +2268,8 @@ Figure 2: Each district’s percentage decrease in funds
 </div>
 </div>
 </section>
-<section id="test-performance-by-district" class="level1">
-<h1>Test Performance By District</h1>
+<section id="test-performance-by-district" class="level2">
+<h2 class="anchored" data-anchor-id="test-performance-by-district">Test Performance By District</h2>
 <p>How do students across districts perform? <a href="#fig-3" class="quarto-xref">Figure 3</a> and <a href="#fig-4" class="quarto-xref">Figure 4</a> display test performance by district for the ELA and Math State Test, respectively. Students receive one of four levels: 1, 2, 3 or 4, where 1 is below standards, 2 is partial comprehension, 3 is proficient, and 4 is exceeding proficiency. A score of 3 or 4 signifies success for the NYC DOE, so it will be used as a metric of good performance in this study.</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -2284,8 +2300,8 @@ Figure 4: Student Performance on Math State Test, by district (2019)
 </div>
 </div>
 </section>
-<section id="budget-change-by-district" class="level1">
-<h1>Budget Change By District</h1>
+<section id="budget-change-by-district" class="level2">
+<h2 class="anchored" data-anchor-id="budget-change-by-district">Budget Change By District</h2>
 <p>The previous graphs are univariate analyses, intentionally kept at one variable so that scores by district and student performances can be fleshed out and better analyzed by district. We can join the two datasets in <a href="#tbl-1" class="quarto-xref">Table 1</a> (with the natural key “District”, and with the performance relying on math) that we have concerning these two to provide an even clearer analysis on the relationship between student performance and budget cuts.</p>
 <div class="cell">
 <div id="tbl-1" class="cell quarto-float quarto-figure quarto-figure-center anchored">
@@ -2483,8 +2499,8 @@ Figure 5: Districts arranged by their % of Students in Levels 3 or 4
 </div>
 </div>
 </section>
-<section id="crime-rates-and-unhoused-students" class="level1">
-<h1>Crime Rates and Unhoused Students</h1>
+<section id="crime-rates-and-unhoused-students" class="level2">
+<h2 class="anchored" data-anchor-id="crime-rates-and-unhoused-students">Crime Rates and Unhoused Students</h2>
 <p>As previously mentioned, factors outside of funding influence student performance and opportunities for educational mobility, such as tutoring centers. Even though most school districts have over half of their students qualify as economically “needy,” there is still a discrepancy in performance that can be attributed these external factors. Accessibility to them are incredibly vital in boosting student performance and learning.</p>
 <p>When <a href="https://www.vitalcitynyc.org/dataviz/crime-rates-vary-greatly-by-neighborhood-and-precinct">crime rates</a> are higher, tutoring centers are less likely to invest in opening franchises as it doesn’t seem like a profitable decision. <a href="#fig-6" class="quarto-xref">Figure 6</a> displays the NYC neighborhoods with the highest crime rates, where “Total Crime Rate” is the number of crimes per 100,000 residents in 2024. Renowned tutoring center Mathnasium has several locations across NYC, but they tend to be in “safer” areas such as Forest Hills, Park Slope, Fresh Meadows, Bay Ridge, Upper West Side, Upper East Side, and Bayside.</p>
 <p>Even the people most dedicated to making sure everyone has access to education have to consider how economically sustainable their decisions are to maintain their company and employee salary. This also applies to public schools since they have limited funding from the government that, as shown in previous analyses, gets cut even further. Faculty and teachers that value the importance of education highly can only do as much as their budgets let them.</p>
@@ -2633,11 +2649,15 @@ Figure 8: NYC neighborhoods arranged by test performance, size of point being c
 </div>
 </div>
 </div>
-<section id="what-has-been-done-what-we-can-do" class="level2">
-<h2 class="anchored" data-anchor-id="what-has-been-done-what-we-can-do">What Has Been Done &amp; What We Can Do</h2>
+</section>
+</section>
+<section id="conclusion-summary-what-has-been-done-what-we-can-do" class="level1">
+<h1>Conclusion: Summary, What Has Been Done, &amp; What We Can Do</h1>
 <p>While the previous data analyses highlight <em>many</em> very unfortunate realities for students in the New York City public school system, there are plenty of efforts done to counter education and economic inequality. (maybe keep it short here and say that more is elaborated on the executive report as, despite it involving both data points and non-data analysis, it involves the latter more)</p>
 <p>(in executive report: so as to not treat this data report as a prescription of the fate of disadvantaged students, i have highlighted some efforts done to combat education and economic inequality)</p>
 </section>
+<section id="references" class="level1">
+<h1>References:</h1>
 </section>
 
 </main>
