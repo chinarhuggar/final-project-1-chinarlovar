@@ -27,8 +27,8 @@ citation-location: margin
 
 ```{r}
 #| echo: false 
-source("0_data_cleaning.R")
-source("long_data_frames.R")
+source("R_scripts/0_data_cleaning.R")
+source("R_scripts/long_data_frames.R")
 library(tidyverse) 
 library(ggplot2)
 library(readxl)
