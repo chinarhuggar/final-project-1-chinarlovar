@@ -1,0 +1,4 @@
+## Progress Memos Information
+
+-   `Ahmad_Zalal_progress_memo_1`: The first progress memo involved mainly tables that displayed the data I collected and wanted to work with and studied their missingness. After finding that there were no issues with missingness and that I'd enjoy this project, I decided to work on it and submit it for review.
+-   `Ahmad_Zalal_progress_memo_2`: This was where I developed a better sense of what I wanted to study and how I wanted to do it. The first progress memo was me sifting through the data and involved attempts at how I can answer the potential research questions and the second progress memo had a clearer guide for the research and displayed many analyses to back up claims regarding the question. There are some potential desires I had for the final report in this memo that I ended up ditching due to clarity purposes in the final project.

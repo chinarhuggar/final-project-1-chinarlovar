@@ -1,17 +1,26 @@
 # Multivariate Analysis: 
+library(tidyverse)
+library(readxl)
 
-# Figure 8 (wanted to show a connection with rates of student homelessness 
+source("R_scripts/0_data_cleaning.R")
+source("R_scripts/long_data_frames.R") 
+
+
+# Figure 7 (wanted to show a connection with rates of student homelessness 
 # in a district, i.e. how dark the point is, and crime rates in a neighbhorhood
 # in that district, how large the point is, which is proven by the lighter points 
 # being bigger. Then, I wanted to show how the bigger and lighter the point is, 
 # i.e. the higher the rates of crime and student homelessness, the lower the 
 # district performs)
 
+homeless_data_nyc_districts <- homeless_data_nyc |>
+  filter(str_detect(`LEA Name`, "DIST")) |> 
+  arrange(desc(`Total 2023-24 Unduplicated`)) 
+
 nyc_enrollment <- enrollment_number |>
   filter(str_detect(`District Name`, "NYC GEOG DIST")) |>
   mutate(district_number = as.integer(str_extract(`District Name`, "\\d+"))) |>
   select(district_number, total_enrollment = `PreK-12 Total`)
-
 
 homeless_clean <- homeless_data_nyc_districts |>
   mutate(district_number = as.integer(str_extract(`LEA Name`, "\\d+")))
@@ -33,6 +42,9 @@ final_df <- homeless_clean |>
 
 ggplot(
   final_df |> 
+    filter(!is.na(neighborhood)) |> # have to use NA because district 75 
+    # is for special needs students specifically and therefore doesn't have a
+    # neighborhood
     mutate(neighborhood = reorder(neighborhood, -pct_level_4)),
   aes(
     x = pct_level_4,

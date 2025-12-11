@@ -1,7 +1,11 @@
-# Univariate Analyses: 
+# Univariate Analyses
+library(tidyverse)
+library(readxl)
 
-# Figure 1 (I wanted to arrange the districts by how many students were 
-# economically disadvantaged): 
+source("R_scripts/0_data_cleaning.R")
+source("R_scripts/long_data_frames.R")
+
+# Figure 1
 
 student_econ |>
   ggplot(aes(x = Pct_EconNeed, y = fct_reorder(District, Pct_EconNeed))) + 
@@ -10,10 +14,9 @@ student_econ |>
   labs(
     x = "Percentage of Students With Economic Need Status", 
     y = "District"
-  ) 
+  )
 
-# Figure 2 (wanted to show which districts faced the highest budget cut changes): 
-
+# Figure 2
 budget_cuts_sliced <- which(budget_cuts$`Row Labels` == "District")
 
 budget_cuts <- budget_cuts |>
@@ -30,26 +33,22 @@ budget_cuts |>
   coord_flip() + 
   labs(y = "Budget Change %", x = "Districts")
 
-# Figures 3 & 4 (wanted to illustrate test score discrepancies): 
-
+# Figures 3 & 4
 district_ela_all |> 
   filter(Year == 2019, Grade == "All Grades") |>
   ggplot(aes(x = reorder(District, -`% Level 3+4`), y = `% Level 3+4`)) +
   geom_col(fill = "#BF2F13") +
   coord_flip() + 
-  labs(x = "District", y = "% of Students in Levels 3 or 4") 
+  labs(x = "District", y = "% of Students in Levels 3 or 4")
 
 district_math_all |> 
   filter(Year == 2019, Grade == "All Grades") |>
   ggplot(aes(x = reorder(District, -`% Level 3+4`), y = `% Level 3+4`)) +
   geom_col(fill = "#117DD1") +
   coord_flip() +
-  labs(x = "District", y = "% of Students in Levels 3 or 4") 
+  labs(x = "District", y = "% of Students in Levels 3 or 4")
 
-# Figure 6 (wanted to show which neighborhoods have the highest crime rate 
-# to then connect it to the lack of educational after-school or tutoring programs 
-# in neighborhoods with high crime rates): 
-
+# Figure 6
 crime_rates_clean <- crime_rates |>
   group_by(neighborhood) |>
   summarize(total_major_crime_rate = mean(total_major_crime_rate))
@@ -61,11 +60,9 @@ crime_rates_clean |>
   ggplot(aes(x = neighborhood, y = total_major_crime_rate)) + 
   geom_col(fill = "forestgreen") +
   coord_flip() + 
-  labs(x = "Neighborhood", y = "Total Crime Rate") 
+  labs(x = "Neighborhood", y = "Total Crime Rate")
 
-# Table 2 (wanted to show the number of unhoused students in each district, arranged 
-# from highest to lowest): 
-
+# Table 2
 homeless_data_nyc_districts <- homeless_data_nyc |>
   filter(str_detect(`LEA Name`, "DIST")) |> 
   arrange(desc(`Total 2023-24 Unduplicated`))
@@ -73,4 +70,3 @@ homeless_data_nyc_districts <- homeless_data_nyc |>
 homeless_data_nyc_districts |> 
   slice_head(n = 10) |>
   knitr::kable()
-

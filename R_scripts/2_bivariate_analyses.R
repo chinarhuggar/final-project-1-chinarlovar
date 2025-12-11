@@ -1,4 +1,9 @@
 # Bivariate Analyses: 
+library(tidyverse)
+library(readxl)
+
+source("R_scripts/0_data_cleaning.R")
+source("R_scripts/long_data_frames.R")
 
 # Table 1 (wanted to make a table that had both the performance of the districts 
 # and each of their budget cuts to numerically show the correlation with lower 
