@@ -1,7 +1,5 @@
 ## Datasets
 
-Cite and describe datasets ....
-
 ### Test Performance & Student/District Info
 
 -   [State Test Scores](https://infohub.nyced.org/reports/academics/test-results): This link has all the test information I used.
