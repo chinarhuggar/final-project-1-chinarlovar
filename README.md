@@ -1,6 +1,8 @@
-## Basic repo setup for final project
+## Basic Repo Setup for Final Project
 
-Describe project and general structure of repo ...
+This project analyzes data from a variety of sources, mostly pertaining to students. This data includes percentage of economically disadvantaged students per district, test performance by district, budget changes by district, number of unhoused students per district, and crime rates in each NYC neighborhood. We will utilize this data to draw conclusions about the discrepancies of test performance across NYC school districts by examining how these discrepancies look like number-wise, where they tend to be concentrated, and the factors that cause these discrepancies.
+
+The set up of the repo begins with an introduction, followed by an explanation of the data used and its quality. It is then followed by data exploration which highlights the economic disadvantaged rates and budget cut by districts, test performance by district for the Math and ELA State Tests, a bivariate analysis meant to illustrate the correlation between worse performance and budget cuts, a depiction of crime rate by neighborhood, and finally a multivariate analysis showing the correlation between homelessness and crime rates, and how they tend to cause poorer performance.
 
 ## Ex
 
