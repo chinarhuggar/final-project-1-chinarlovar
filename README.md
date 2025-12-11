@@ -2,18 +2,18 @@
 
 Describe project and general structure of repo ...
 
-## Ex 
+## Ex
 
-Overview of Data 
+Overview of Data
 
-## Repo Organization 
+## Repo Organization
 
-### Sub-directories 
+### Sub-directories
 
--   [`data/`](data): contains data 
+-   [`data/`](data): This contains the data for the final project, which was earlier listed as information on testing performance, budget cuts by district, number of enrollment by district, and number of unhoused students by district.
 
-### R scripts 
+### R scripts
 
--  `0_data_cleaning`: what does it do 
+-   `0_data_cleaning`: Thankfully, most of the data was clean as most of them were a part of previously made data analysis projects or tables, so there wasn't really any cleaning or variable removal necessary as the datasets provided all relevant information. However, some very useful data, like the crime rates, was only in the form of already made data tables that didn't have readily available or easily accessible/downloadable importing methods, so I had to make those from scratch. They were included in here.
 
 ### Reports

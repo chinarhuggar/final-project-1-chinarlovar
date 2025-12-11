@@ -34,6 +34,7 @@ library(ggplot2)
 library(readxl)
 library(naniar)
 library(writexl)
+library(DT)
 ```
 
 
@@ -141,7 +142,7 @@ budget_cuts |>
 
 ## Test Performance By District 
 
-How do students across districts perform? @fig-3 and @fig-4 display test performance by district for the ELA and Math State Test, respectively. Students receive one of four levels: 1, 2, 3 or 4, where 1 is below standards, 2 is partial comprehension, 3 is proficient, and 4 is exceeding proficiency. A score of 3 or 4 signifies success for the NYC DOE, so it will be used as a metric of good performance in this study. 
+How do students across districts perform? @fig-3 and @fig-4 display test performance by district for the ELA and Math State Test, respectively, with data from the [NYC DOE](https://infohub.nyced.org/reports/academics/test-results). Students receive one of four levels: 1, 2, 3 or 4, where 1 is below standards, 2 is partial comprehension, 3 is proficient, and 4 is exceeding proficiency. A score of 3 or 4 signifies success for the NYC DOE, so it will be used as a metric of good performance in this study. 
 
 ```{r}
 #| echo: FALSE 
@@ -206,8 +207,7 @@ district_joined <- district_math_clean |>
   inner_join(budget_cuts_clean, by = "District") 
 
 district_joined |> 
-  slice_head(n = 5) |>
-  knitr::kable()
+  DT::datatable()
 ```
 
 Using our joined dataset to understand a relation between budget cuts and student performance, we can see in @fig-5 that the points further to the left, i.e. the districts that had the lower percent of students in levels 3 or 4, are darker/more filled in. We can assume that, while not fully guaranteed, there is a pattern of districts that don't perform as well receiving budget cuts. While not all of them, it seems that the points more on the left tend to be darker. This is an unfortunate reality for and response to already economically disadvantaged students. Additionally, budget cuts are determined by many factors, one of them being declining enrollment rates. The worse a student performs, the more likely they are to be removed or stop showing up, leading to a decline in enrollment rates.
@@ -234,7 +234,7 @@ As previously mentioned, factors outside of funding influence student performanc
 
 When [crime rates](https://www.vitalcitynyc.org/dataviz/crime-rates-vary-greatly-by-neighborhood-and-precinct) are higher, tutoring centers are less likely to invest in opening franchises as it doesn't seem like a profitable decision. @fig-6 displays the NYC neighborhoods with the highest crime rates, where "Total Crime Rate" is the number of crimes per 100,000 residents in 2024. Renowned tutoring center Mathnasium has several locations across NYC, but they tend to be in "safer" areas such as Forest Hills, Park Slope, Fresh Meadows, Bay Ridge, Upper West Side, Upper East Side, and Bayside.  
 
-Even the people most dedicated to making sure everyone has access to education have to consider how economically sustainable their decisions are to maintain their company and employee salary. This also applies to public schools since they have limited funding from the government that, as shown in previous analyses, gets cut even further. Faculty and teachers that value the importance of education highly can only do as much as their budgets let them. 
+Even the people most dedicated to making sure everyone has access to education have to consider how economically sustainable their decisions are to maintain their company and employee salary. This also applies to public schools since they have limited funding from the government that, as shown in previous analyses, gets cut even further. Faculty and teachers that value the importance of education highly can only do as much as their budgets let them. Districts 7, 8, 9, 12, and 23, which tend to perform the worst according to @fig-3 and @fig-4, are all in the top 10 neighborhoods with the highest crime rates.
 
 ```{r} 
 #| echo: FALSE
@@ -257,12 +257,12 @@ crime_rates_clean |>
 
 In addition to areas with high crime rates, New York City deals with a large unhoused population, another factor outside of school funding that sadly includes and affects students. According to [Advocates for Children of New York](https://advocatesforchildren.org/policy-resource/student-homelessness-data-2025/#:~:text=According%20to%20Advocates%20for%20Children%20of%20New,of%20student%20homelessness%20rose%20in%20every%20borough**), in the 2024-2025 school year, more than 100,000 students struggled with homelessness, with the number reaching over 150,000 for the first time. This is nearly 1 in 7, more than 10%, of students in the NYC public school system. Over half of all students in temporary housing and 66% of students in shelter qualified as chronically absent, meaning they missed at least one out of every ten school days. Needless to say, chronic absence impacts performance tremendously. 
 
-The most recent and filled data we have on students experiencing homelessness is from the prior school year, 2023-24, from [The New York State Technical and Educational Assistance Center for Homeless Students](https://www.nysteachs.org/data-on-student-homelessness). As highlighted in @fig-7 we can see that The Bronx, the borough unfortunately known for its severe disenfranchisement, economic instability, and highest crime rates has 4 out of the top 10 districts of number of unhoused students. 
+The most recent and filled data we have on students experiencing homelessness is from the prior school year, 2023-24, from [The New York State Technical and Educational Assistance Center for Homeless Students](https://www.nysteachs.org/data-on-student-homelessness). As highlighted in @tbl-2 we can see that The Bronx, the borough unfortunately known for its severe disenfranchisement, economic instability, and highest crime rates has 4 out of the top 10 districts of number of unhoused students. 
 
 ```{r} 
 #| echo: FALSE
-#| label: fig-7
-#| fig-cap: "NYC public school districts with the highest number of unhoused students"  
+#| label: tbl-2
+#| tbl-cap: "NYC public school districts with the highest number of unhoused students"  
 
 homeless_data_nyc_districts <- homeless_data_nyc |>
   filter(str_detect(`LEA Name`, "DIST")) |> 
@@ -273,15 +273,15 @@ homeless_data_nyc_districts |>
   knitr::kable()
 ```
 
-Districts 10, 9, 11, and 12, all in the Bronx, are all represented in @fig-6's graph of neighborhoods with the highest crime rates, with District 12 being in the neighborhood with the third highest crime rate, Melrose. Since the crime data is by neighborhood, we will pick one neighbhorhood from each district and analyze that district's student homelessness and see if there is a correlation with student performance. 
+Districts 10, 9, 11, and 12, all in the Bronx, are all represented in @fig-6's graph of neighborhoods with the highest crime rates, with District 12 being in the neighborhood with the third highest crime rate, Melrose. The more often that crime occurs, the higher the rate of job instability as records tend to prevent people from getting hired, which then lead to homelessness. Acts such as stealing diapers, baby formula, food, and toiletries are natural consequences when facing or suffering from homelessness, increasing crime rates and crime records, leading to a vicious cycle of crime and homelessness. Since the crime data is grouped in neighborhoods that may or may not all be in the same district, we will pick one neighborhood from each district and analyze that district's student homelessness and to show a correlation with student performance. 
 
-@fig-8 is a multivariate graph, with enrollment information from the [New York State Education Department](https://data.nysed.gov/), that arranges the neighborhoods by the percentage of how many students received levels 3 of four, where the transparency of the point is determined by the % of homeless students in that neighborhood, and the size of the point is determined by the aforementioned crime rate of the neighborhood. This was constructed with the intention of highlighting that neighborhoods with higher crime rates (larger point size) tend to have higher rates of student homelessness (colored lighter), and the students in these neighborhoods with higher crime rates and rates of student homelessness tend to perform worse (points that are bigger and lighter) tend further to the left. 
+@fig-7 is a multivariate graph, with enrollment information from the [New York State Education Department](https://data.nysed.gov/), that arranges the neighborhoods by the percentage of how many students received levels 3 of four, where the transparency of the point is determined by the % of homeless students in that neighborhood, and the size of the point is determined by the aforementioned crime rate of the neighborhood. We can see the aforementioned relation to crime and homelessness highlighted by the bigger points being lighter. This figure was constructed with the intention of highlighting that neighborhoods with higher crime rates (larger point size) tend to have higher rates of student homelessness (colored lighter), and the performance in these neighborhoods with higher crime rates and rates of student homelessness tend to be worse, i.e. points that are bigger and lighter tend further to the left. 
 
 
 ```{r} 
 #| echo: FALSE 
-#| label: fig-8
-#| fig-cap: "NYC neighborhoods arranged by test performance, size of point being crime rate, transparency of point being percent of homeless srudents" 
+#| label: fig-7
+#| fig-cap: "NYC neighborhoods arranged by test performance, size of point being crime rate, transparency of point being percent of homeless students" 
 
 nyc_enrollment <- enrollment_number |>
   filter(str_detect(`District Name`, "NYC GEOG DIST")) |>
@@ -331,7 +331,15 @@ ggplot(
 
 # Conclusion: Summary, What Has Been Done, & What We Can Do 
 
-While the previous data analyses highlight *many* very unfortunate realities for students in the New York City public school system, there are plenty of efforts done to counter education and economic inequality. (maybe keep it short here and say that more is elaborated on the executive report as, despite it involving both data points and non-data analysis, it involves the latter more)
+In this project, we utilized data from many sources that provided information on percentage of students with economic disadvantage by district, test performance across districts, budget cuts by district, amount of unhoused students by district, and crime rate by neighborhood. After showing the districts with the highest percentage of economic disadvantage in @fig-1, and highlighting that almost all districts have a majority economic disadvantaged population, we portrayed the test performance by district for both the ELA and Math state tests in @fig-3 and @fig-4 to get an understanding of the actual score discrepancy. Upon seeing the vast discrepancy among districts, a question was prompted: what is contributing to or causing them? 
+
+By using data on budget cuts visualized in @fig-2 and laid out in numbers by joining datasets in @tbl-1, we noticed a correlation with student performance by district and budget change with the bi-variate analysis of @fig-5. The darker points, as in the ones with higher budget cuts, tended towards the left, signifying lower performing schools facing the bigger budget cuts. Unfortunately, these weren't the only factors plauging students and their performance. 
+
+@fig-6 illustrated the most dangerous neighborhoods in New York, where tutoring centers are less likely to open franchises as they don't seem they as profitable in addition to reasons like lower test scores. We learn from this that despite almost every district having a majority of students qualifying as economically disadvantaged, performance still varies greatly, underscoring how accessibility to after school programs such as tutoring are a tremendous lifeline. 
+
+For our final analysis of why the discrepancy persists so strongly, we take a look at districts' number of unhoused students in @tbl-2 and visualize in it @fig-7. This multivariate analysis takes into account neighborhood crime rate chosen to represent a district, test performance by district, and each district's number of unhoused students. This last figure depicts the correlation between the factors of homelessness and crime rates, and how when they are in greater concentration, students perform worse. When finishing up this project, it is said with sadness that this does not come as surprising. The ramifications and manifestations of education inequality can be felt and noticed when growing up in the NYC Public School system, especially when one moves on from a underserved school to a better served school.
+
+While the previous data analyses highlight *many* very unfortunate realities for students in the New York City public school system, there are plenty of efforts made to counter education and economic inequality. Programs such as [NYC Reads](https://www.schools.nyc.gov/learning/subjects/literacy/nyc-reads) were established to boost literacy rates in response to those from underserved backgrounds not meeting grade level reading standards. On a future note, I would like to keep up with these programs and extract data from them to study their efficacy. My long-term goal is to advocate for these schools, which likely can be done by creating reports like these to depict the severity of discrepancies in performance and how we can counter them through boosting and funding programs similar to NYC Reads.
 
 (in executive report: so as to not treat this data report as a prescription of the fate of disadvantaged students, i have highlighted some efforts done to combat education and economic inequality) 
 
