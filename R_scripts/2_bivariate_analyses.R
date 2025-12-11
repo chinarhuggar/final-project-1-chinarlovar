@@ -2,7 +2,9 @@
 
 # Table 1 (wanted to make a table that had both the performance of the districts 
 # and each of their budget cuts to numerically show the correlation with lower 
-# performing districts facing higher budget cuts): 
+# performing districts facing higher budget cuts. I had to create cleaner
+# dataframes for the sole use of this analysis, so I didn't permanently change 
+# the original dataframe.): 
 
 start_row <- which(budget_cuts$`Row Labels` == "District")
 
