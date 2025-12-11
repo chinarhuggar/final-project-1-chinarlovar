@@ -57,6 +57,7 @@ ggplot(
   scale_fill_viridis_c() +
   scale_size_continuous(range = c(2, 10)) +
   labs(
+    title = "NYC Districts, Their Crime Rates, Student Homelessness Rate, \n and Performance",
     x = "% of Students at Levels 3 or 4",
     y = "Neighborhood",
     fill = "% Homeless Students",

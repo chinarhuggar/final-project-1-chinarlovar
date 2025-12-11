@@ -12,6 +12,7 @@ student_econ |>
   geom_col(fill = "skyblue") + 
   scale_y_discrete(limits = rev) + 
   labs(
+    title = "Economic Need by District",
     x = "Percentage of Students With Economic Need Status", 
     y = "District"
   )
@@ -31,7 +32,7 @@ budget_cuts |>
   geom_col(fill = "#C3B1E1") +
   scale_y_continuous(limits = c(0, .10)) + 
   coord_flip() + 
-  labs(y = "Budget Change %", x = "Districts")
+  labs(title = "Budget Change By District", y = "Budget Change %", x = "Districts")
 
 # Figures 3 & 4
 district_ela_all |> 
@@ -39,14 +40,14 @@ district_ela_all |>
   ggplot(aes(x = reorder(District, -`% Level 3+4`), y = `% Level 3+4`)) +
   geom_col(fill = "#BF2F13") +
   coord_flip() + 
-  labs(x = "District", y = "% of Students in Levels 3 or 4")
+  labs(title = "ELA State Test Performance by District, 2019", x = "District", y = "% of Students in Levels 3 or 4")
 
 district_math_all |> 
   filter(Year == 2019, Grade == "All Grades") |>
   ggplot(aes(x = reorder(District, -`% Level 3+4`), y = `% Level 3+4`)) +
   geom_col(fill = "#117DD1") +
   coord_flip() +
-  labs(x = "District", y = "% of Students in Levels 3 or 4")
+  labs(title = "Math State Test Performance by District, 2019", x = "District", y = "% of Students in Levels 3 or 4")
 
 # Figure 6
 crime_rates_clean <- crime_rates |>
@@ -60,7 +61,7 @@ crime_rates_clean |>
   ggplot(aes(x = neighborhood, y = total_major_crime_rate)) + 
   geom_col(fill = "forestgreen") +
   coord_flip() + 
-  labs(x = "Neighborhood", y = "Total Crime Rate")
+  labs(title = "NYC Neighborhoods With Highest Crime Rates", x = "Neighborhood", y = "Total Crime Rate")
 
 # Table 2
 homeless_data_nyc_districts <- homeless_data_nyc |>

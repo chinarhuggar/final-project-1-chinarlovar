@@ -52,7 +52,8 @@ district_joined |>
   )) +
   geom_point(color = "black") +
   coord_flip() +
-  labs(x = "District",
+  labs(title = "District Performance and Their Budget Changes", 
+       x = "District",
        y = "% of Students in Levels 3 or 4") 
 
 

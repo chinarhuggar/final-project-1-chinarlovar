@@ -45,16 +45,6 @@ library(DT)
 
 :::
 
-what's left: 
-
-- executive summary
-
-- elaborate on reason for doing code in specific ways,
-
-- finish some analyses and check if they make sense,
-
-- end off with community efforts but keep it short to add onto executive report
-
 # Introduction:
 
 In this project, we will analyze data from a variety of sources, mostly 
@@ -104,6 +94,7 @@ student_econ |>
   geom_col(fill = "skyblue") + 
   scale_y_discrete(limits = rev) + 
   labs(
+    title = "Economic Need by District",
     x = "Percentage of Students With Economic Need Status", 
     y = "District"
   ) 
@@ -131,7 +122,7 @@ budget_cuts |>
   geom_col(fill = "#C3B1E1") +
   scale_y_continuous(limits = c(0, .10)) + 
   coord_flip() + 
-  labs(y = "Budget Change %", x = "Districts")
+  labs(title = "Budget Change By District", y = "Budget Change %", x = "Districts")
 ```
 
 ## Test Performance By District 
@@ -148,7 +139,7 @@ district_ela_all |>
   ggplot(aes(x = reorder(District, -`% Level 3+4`), y = `% Level 3+4`)) +
   geom_col(fill = "#BF2F13") +
   coord_flip() + 
-  labs(x = "District", y = "% of Students in Levels 3 or 4")
+  labs(title = "ELA State Test Performance by District, 2019", x = "District", y = "% of Students in Levels 3 or 4")
 
 
 ```
@@ -163,7 +154,7 @@ district_math_all |>
   ggplot(aes(x = reorder(District, -`% Level 3+4`), y = `% Level 3+4`)) +
   geom_col(fill = "#117DD1") +
   coord_flip() +
-  labs(x = "District", y = "% of Students in Levels 3 or 4")
+  labs(title = "Math State Test Performance by District, 2019", x = "District", y = "% of Students in Levels 3 or 4")
   
 ```
 
@@ -219,7 +210,8 @@ district_joined |>
   )) +
   geom_point(color = "black") +
   coord_flip() +
-  labs(x = "District",
+  labs(title = "District Performance and Their Budget Changes", 
+       x = "District",
        y = "% of Students in Levels 3 or 4")
 ```
 
@@ -247,7 +239,7 @@ crime_rates_clean |>
   ggplot(aes(x = neighborhood, y = total_major_crime_rate)) + 
   geom_col(fill = "forestgreen") +
   coord_flip() + 
-  labs(x = "Neighborhood", y = "Total Crime Rate")
+  labs(title = "NYC Neighborhoods With Highest Crime Rates", x = "Neighborhood", y = "Total Crime Rate")
 ```
 
 In addition to areas with high crime rates, New York City deals with a large unhoused population, another factor outside of school funding that sadly includes and affects students. According to [Advocates for Children of New York](https://advocatesforchildren.org/policy-resource/student-homelessness-data-2025/#:~:text=According%20to%20Advocates%20for%20Children%20of%20New,of%20student%20homelessness%20rose%20in%20every%20borough**), in the 2024-2025 school year, more than 100,000 students struggled with homelessness, with the number reaching over 150,000 for the first time. This is nearly 1 in 7, more than 10%, of students in the NYC public school system. Over half of all students in temporary housing and 66% of students in shelter qualified as chronically absent, meaning they missed at least one out of every ten school days. Needless to say, chronic absence impacts performance tremendously. 
@@ -317,6 +309,7 @@ ggplot(
   scale_fill_viridis_c() +
   scale_size_continuous(range = c(2, 10)) +
   labs(
+    title = "NYC Districts, Their Crime Rates, Student Homelessness Rate, \n and Performance",
     x = "% of Students at Levels 3 or 4",
     y = "Neighborhood",
     fill = "% Homeless Students",
